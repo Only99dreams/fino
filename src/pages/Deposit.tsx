@@ -1,0 +1,169 @@
+import { useState, useEffect } from "react";
+import { motion } from "framer-motion";
+import { Copy, Upload, CheckCircle, AlertCircle } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { useNavigate } from "react-router-dom";
+import Navbar from "@/components/Navbar";
+import FooterCompact from "@/components/FooterCompact";
+import { useToast } from "@/hooks/use-toast";
+import { useAuth } from "@/contexts/AuthContext";
+import { supabase } from "@/integrations/supabase/client";
+import { usePlatformSettings } from "@/hooks/usePlatformSettings";
+
+const Deposit = () => {
+  const { settings: platformSettings, loading: settingsLoading } = usePlatformSettings();
+  const walletAddress = platformSettings.wallet_address || "TXrZ9B8k7v2Lx5j3m9N6pQ1wR4tY7uI0oP";
+  const plans = [
+    { label: platformSettings.plan_1_name || "Starter", amount: Number(platformSettings.plan_1_amount || 1000) },
+    { label: platformSettings.plan_2_name || "Growth", amount: Number(platformSettings.plan_2_amount || 2500) },
+    { label: platformSettings.plan_3_name || "Premium", amount: Number(platformSettings.plan_3_amount || 5000) },
+  ];
+
+  const [selectedPlan, setSelectedPlan] = useState(1);
+  const [isCustom, setIsCustom] = useState(false);
+  const [customAmount, setCustomAmount] = useState("");
+  const [proofFile, setProofFile] = useState<File | null>(null);
+  const [submitted, setSubmitted] = useState(false);
+  const [uploading, setUploading] = useState(false);
+  const { toast } = useToast();
+  const { user, loading } = useAuth();
+  const navigate = useNavigate();
+
+  useEffect(() => {
+    if (!loading && !user) navigate("/auth");
+  }, [user, loading, navigate]);
+
+  const handleCopy = () => {
+    navigator.clipboard.writeText(walletAddress);
+    toast({ title: "Wallet address copied!" });
+  };
+
+  const handleSubmit = async () => {
+    if (!proofFile || !user) {
+      toast({ title: "Please upload proof of payment", variant: "destructive" });
+      return;
+    }
+    setUploading(true);
+    try {
+      // Upload proof to storage
+      const fileExt = proofFile.name.split(".").pop();
+      const filePath = `${user.id}/${Date.now()}.${fileExt}`;
+      const { error: uploadError } = await supabase.storage.from("payment-proofs").upload(filePath, proofFile);
+      if (uploadError) throw uploadError;
+
+      const depositAmount = isCustom ? Number(customAmount) : plans[selectedPlan].amount;
+      const depositPlan = isCustom ? "Custom" : plans[selectedPlan].label;
+      
+      if (!depositAmount || depositAmount <= 0) {
+        toast({ title: "Please enter a valid amount", variant: "destructive" });
+        setUploading(false);
+        return;
+      }
+
+      // Create deposit record
+      const { error: insertError } = await supabase.from("deposits").insert({
+        user_id: user.id,
+        plan: depositPlan,
+        amount: depositAmount,
+        proof_url: filePath,
+      });
+      if (insertError) throw insertError;
+
+      setSubmitted(true);
+      toast({ title: "Payment proof submitted! Admin will verify shortly." });
+    } catch (error: any) {
+      toast({ title: error.message, variant: "destructive" });
+    } finally {
+      setUploading(false);
+    }
+  };
+
+  if (loading) return <div className="flex min-h-screen items-center justify-center bg-background text-foreground">Loading...</div>;
+
+  return (
+    <div className="min-h-screen bg-background">
+      <Navbar />
+      <main className="container mx-auto max-w-2xl px-4 pt-28 pb-12">
+        <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}>
+          <h1 className="mb-2 text-3xl font-bold text-foreground">Deposit Funds</h1>
+          <p className="mb-8 text-muted-foreground">Send USDT (TRC20) and upload proof of payment</p>
+
+          <div className="mb-8">
+            <label className="mb-3 block text-sm font-medium text-foreground">Select Investment Plan</label>
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+              {plans.map((plan, i) => (
+                <button key={i} onClick={() => { setSelectedPlan(i); setIsCustom(false); }}
+                  className={`rounded-xl border p-4 text-center transition-all ${
+                    !isCustom && selectedPlan === i ? "border-primary bg-primary/10 shadow-gold" : "border-border bg-card hover:border-primary/30"
+                  }`}>
+                  <div className="text-xs font-medium text-muted-foreground">{plan.label}</div>
+                  <div className={`text-2xl font-bold ${!isCustom && selectedPlan === i ? "text-primary" : "text-foreground"}`}>
+                    ${plan.amount.toLocaleString()}
+                  </div>
+                </button>
+              ))}
+              <button onClick={() => setIsCustom(true)}
+                className={`rounded-xl border p-4 text-center transition-all ${
+                  isCustom ? "border-primary bg-primary/10 shadow-gold" : "border-border bg-card hover:border-primary/30"
+                }`}>
+                <div className="text-xs font-medium text-muted-foreground">Custom</div>
+                <div className={`text-2xl font-bold ${isCustom ? "text-primary" : "text-foreground"}`}>$?</div>
+              </button>
+            </div>
+            {isCustom && (
+              <div className="mt-3">
+                <label className="mb-1 block text-xs font-medium text-muted-foreground">Enter custom amount (USD)</label>
+                <Input type="number" min={1} placeholder="e.g. 750" value={customAmount} onChange={(e) => setCustomAmount(e.target.value)}
+                  className="font-mono text-lg bg-background border-border" />
+              </div>
+            )}
+          </div>
+
+          <div className="mb-8 rounded-xl border border-border bg-card p-6 shadow-card">
+            <div className="mb-2 flex items-center gap-2">
+              <AlertCircle className="h-4 w-4 text-primary" />
+              <span className="text-sm font-semibold text-foreground">Send USDT (TRC20 Network Only)</span>
+            </div>
+            <p className="mb-4 text-xs text-muted-foreground">
+              Send exactly <span className="text-primary font-bold">${isCustom ? (Number(customAmount) || 0).toLocaleString() : plans[selectedPlan].amount.toLocaleString()} USDT</span> to the address below.
+            </p>
+            <div className="flex items-center gap-2 rounded-lg border border-border bg-secondary p-3">
+              <code className="flex-1 break-all font-mono text-sm text-foreground">{walletAddress}</code>
+              <button onClick={handleCopy} className="rounded-lg bg-primary/10 p-2 hover:bg-primary/20 transition-colors">
+                <Copy className="h-4 w-4 text-primary" />
+              </button>
+            </div>
+          </div>
+
+          {!submitted ? (
+            <div className="rounded-xl border border-border bg-card p-6 shadow-card">
+              <h3 className="mb-4 font-semibold text-foreground">Upload Proof of Payment</h3>
+              <label className="mb-4 flex cursor-pointer flex-col items-center gap-3 rounded-xl border-2 border-dashed border-border p-8 transition-colors hover:border-primary/50">
+                <Upload className="h-8 w-8 text-muted-foreground" />
+                <span className="text-sm text-muted-foreground">
+                  {proofFile ? proofFile.name : "Click to upload screenshot or transaction ID"}
+                </span>
+                <Input type="file" accept="image/*" className="hidden" onChange={(e) => setProofFile(e.target.files?.[0] || null)} />
+              </label>
+              <Button onClick={handleSubmit} disabled={uploading}
+                className="w-full bg-gradient-gold text-primary-foreground font-bold hover:opacity-90 shadow-gold">
+                {uploading ? "Uploading..." : "Submit Payment Proof"}
+              </Button>
+            </div>
+          ) : (
+            <motion.div initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }}
+              className="rounded-xl border border-profit-green/30 bg-profit-green/5 p-8 text-center">
+              <CheckCircle className="mx-auto mb-4 h-12 w-12 text-profit-green" />
+              <h3 className="mb-2 text-xl font-bold text-foreground">Payment Proof Submitted!</h3>
+              <p className="text-sm text-muted-foreground">Our admin will verify your payment and activate your investment within 24 hours.</p>
+            </motion.div>
+          )}
+        </motion.div>
+      </main>
+      <FooterCompact />
+    </div>
+  );
+};
+
+export default Deposit;
