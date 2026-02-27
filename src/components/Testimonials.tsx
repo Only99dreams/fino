@@ -11,8 +11,8 @@ const testimonials = [
     stars: 5,
   },
   {
-    name: "Amara O.",
-    location: "Lagos, Nigeria",
+    name: "Stephen O.",
+    location: "Edinburgh, UK",
     plan: "Growth ($2,500)",
     quote: "The referral program is incredible. I've brought in 5 friends and we're all earning together. Withdrawals are processed fast via USDT.",
     profit: "+$1,980",

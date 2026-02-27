@@ -1,26 +1,26 @@
 import { motion } from "framer-motion";
-import { Wallet, Upload, Bot, DollarSign } from "lucide-react";
+import { Bot, Upload, Play, DollarSign } from "lucide-react";
 
 const steps = [
   {
-    icon: Wallet,
-    title: "Choose a Plan",
-    desc: "Select from our curated investment tiers designed for every level of sophistication.",
+    icon: Bot,
+    title: "Pick Your Bot",
+    desc: "Choose a Grid, DCA, or Scalping bot — each uses a different AI strategy to trade for you.",
   },
   {
     icon: Upload,
-    title: "Send USDT (TRC20)",
-    desc: "Transfer USDT to our secure wallet and upload proof of payment for verification.",
+    title: "Fund Your Bot",
+    desc: "Send USDT (TRC20) to activate your bot. Upload proof and we'll verify within minutes.",
   },
   {
-    icon: Bot,
-    title: "AI Trades for You",
-    desc: "Claude & ChatGPT execute institutional-grade trades across Gold, Oil & Tech 24/7.",
+    icon: Play,
+    title: "Bot Starts Trading",
+    desc: "Your AI bot runs 24/7, executing trades across Crypto, Forex & Commodities automatically.",
   },
   {
     icon: DollarSign,
-    title: "Earn Profits",
-    desc: "Watch your portfolio grow with 70–100% monthly returns. You keep 70% of all profits.",
+    title: "Collect Profits",
+    desc: "Watch your bot grow your portfolio with 70–100% monthly returns. You keep 70% of all profits.",
   },
 ];
 
