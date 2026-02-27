@@ -37,10 +37,10 @@ const MarketTicker = () => {
   const items = [...data, ...data];
 
   return (
-    <div className="fixed top-[65px] left-0 right-0 z-40 overflow-hidden border-b border-border/20 bg-background/60 backdrop-blur-md">
-      <div className="flex animate-ticker whitespace-nowrap py-2">
+    <div className="fixed top-[57px] md:top-[65px] left-0 right-0 z-40 overflow-hidden border-b border-border/20 bg-background/60 backdrop-blur-md">
+      <div className="flex animate-ticker whitespace-nowrap py-1.5 md:py-2">
         {items.map((item, i) => (
-          <div key={i} className="mx-6 inline-flex items-center gap-2 text-xs">
+          <div key={i} className="mx-3 md:mx-6 inline-flex items-center gap-1.5 md:gap-2 text-[10px] md:text-xs">
             <span className="font-medium text-foreground/80">{item.symbol}</span>
             <span className="font-mono text-foreground/60">
               ${item.price.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}

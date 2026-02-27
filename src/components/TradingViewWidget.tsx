@@ -6,7 +6,7 @@ interface TradingViewWidgetProps {
   height?: number;
 }
 
-const TradingViewWidget = ({ symbol = "XAUUSD", theme = "dark", height = 400 }: TradingViewWidgetProps) => {
+const TradingViewWidget = ({ symbol = "XAUUSD", theme = "dark", height = 350 }: TradingViewWidgetProps) => {
   const containerRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {

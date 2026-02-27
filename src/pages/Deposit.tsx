@@ -84,31 +84,31 @@ const Deposit = () => {
   return (
     <div className="min-h-screen bg-background">
       <Navbar />
-      <main className="container mx-auto max-w-2xl px-4 pt-28 pb-12">
+      <main className="container mx-auto max-w-2xl px-4 pt-24 md:pt-28 pb-12">
         <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}>
-          <h1 className="mb-2 text-3xl font-bold text-foreground">Deposit Funds</h1>
-          <p className="mb-8 text-muted-foreground">Send USDT (TRC20) and upload proof of payment</p>
+          <h1 className="mb-2 text-2xl md:text-3xl font-bold text-foreground">Deposit Funds</h1>
+          <p className="mb-6 md:mb-8 text-sm md:text-base text-muted-foreground">Send USDT (TRC20) and upload proof of payment</p>
 
           <div className="mb-8">
             <label className="mb-3 block text-sm font-medium text-foreground">Select Investment Plan</label>
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+            <div className="grid grid-cols-2 gap-2 sm:gap-3 sm:grid-cols-4">
               {plans.map((plan, i) => (
                 <button key={i} onClick={() => { setSelectedPlan(i); setIsCustom(false); }}
-                  className={`rounded-xl border p-4 text-center transition-all ${
+                  className={`rounded-xl border p-3 md:p-4 text-center transition-all ${
                     !isCustom && selectedPlan === i ? "border-primary bg-primary/10 shadow-gold" : "border-border bg-card hover:border-primary/30"
                   }`}>
-                  <div className="text-xs font-medium text-muted-foreground">{plan.label}</div>
-                  <div className={`text-2xl font-bold ${!isCustom && selectedPlan === i ? "text-primary" : "text-foreground"}`}>
+                  <div className="text-[10px] md:text-xs font-medium text-muted-foreground">{plan.label}</div>
+                  <div className={`text-xl md:text-2xl font-bold ${!isCustom && selectedPlan === i ? "text-primary" : "text-foreground"}`}>
                     ${plan.amount.toLocaleString()}
                   </div>
                 </button>
               ))}
               <button onClick={() => setIsCustom(true)}
-                className={`rounded-xl border p-4 text-center transition-all ${
+                className={`rounded-xl border p-3 md:p-4 text-center transition-all ${
                   isCustom ? "border-primary bg-primary/10 shadow-gold" : "border-border bg-card hover:border-primary/30"
                 }`}>
-                <div className="text-xs font-medium text-muted-foreground">Custom</div>
-                <div className={`text-2xl font-bold ${isCustom ? "text-primary" : "text-foreground"}`}>$?</div>
+                <div className="text-[10px] md:text-xs font-medium text-muted-foreground">Custom</div>
+                <div className={`text-xl md:text-2xl font-bold ${isCustom ? "text-primary" : "text-foreground"}`}>$?</div>
               </button>
             </div>
             {isCustom && (
@@ -128,9 +128,9 @@ const Deposit = () => {
             <p className="mb-4 text-xs text-muted-foreground">
               Send exactly <span className="text-primary font-bold">${isCustom ? (Number(customAmount) || 0).toLocaleString() : plans[selectedPlan].amount.toLocaleString()} USDT</span> to the address below.
             </p>
-            <div className="flex items-center gap-2 rounded-lg border border-border bg-secondary p-3">
-              <code className="flex-1 break-all font-mono text-sm text-foreground">{walletAddress}</code>
-              <button onClick={handleCopy} className="rounded-lg bg-primary/10 p-2 hover:bg-primary/20 transition-colors">
+            <div className="flex items-center gap-2 rounded-lg border border-border bg-secondary p-2.5 md:p-3">
+              <code className="flex-1 break-all font-mono text-[11px] md:text-sm text-foreground leading-relaxed">{walletAddress}</code>
+              <button onClick={handleCopy} className="rounded-lg bg-primary/10 p-2 hover:bg-primary/20 transition-colors flex-shrink-0">
                 <Copy className="h-4 w-4 text-primary" />
               </button>
             </div>

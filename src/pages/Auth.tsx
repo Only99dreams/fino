@@ -76,7 +76,7 @@ const Auth = () => {
   };
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-gradient-hero px-4">
+    <div className="flex min-h-[100dvh] items-center justify-center bg-gradient-hero px-4 py-8">
       {/* Luxury ambient elements */}
       <div className="pointer-events-none absolute inset-0 overflow-hidden">
         <div className="absolute -top-40 -right-40 h-[500px] w-[500px] rounded-full bg-primary/3 blur-[150px]" />
@@ -98,7 +98,7 @@ const Auth = () => {
           </span>
         </Link>
 
-        <div className="rounded-2xl border border-border/50 bg-card/80 p-8 shadow-card backdrop-blur-xl">
+        <div className="rounded-2xl border border-border/50 bg-card/80 p-5 md:p-8 shadow-card backdrop-blur-xl">
           <h2 className="mb-1 text-center text-2xl font-bold text-foreground">
             {isLogin ? "Welcome Back" : "Join the Elite"}
           </h2>

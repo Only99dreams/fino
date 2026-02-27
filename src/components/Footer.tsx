@@ -8,7 +8,7 @@ const Footer = () => (
     </div>
 
     <div className="container relative z-10 mx-auto px-4">
-      <div className="grid grid-cols-2 gap-8 md:gap-12 lg:grid-cols-4">
+      <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 md:gap-12 lg:grid-cols-4">
         {/* Brand */}
         <div className="col-span-2 lg:col-span-1">
           <Link to="/" className="mb-4 md:mb-5 flex items-center gap-2">

@@ -59,7 +59,7 @@ const Navbar = () => {
         animate={{ y: 0, opacity: 1 }}
         className="fixed top-0 left-0 right-0 z-50 border-b border-border/30 glass-strong"
       >
-        <div className="container mx-auto flex items-center justify-between px-4 py-3 md:py-4">
+        <div className="container mx-auto flex items-center justify-between px-4 py-2.5 md:py-4">
           <Link to="/" className="flex items-center gap-2">
             <div className="flex h-9 w-9 md:h-10 md:w-10 items-center justify-center rounded-xl bg-gradient-gold shadow-gold">
               <TrendingUp className="h-4 w-4 md:h-5 md:w-5 text-primary-foreground" />
@@ -123,8 +123,8 @@ const Navbar = () => {
           </div>
 
           {/* Mobile Toggle */}
-          <button onClick={() => setMobileOpen(!mobileOpen)} className="text-foreground lg:hidden p-1" aria-label="Toggle menu">
-            {mobileOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
+          <button onClick={() => setMobileOpen(!mobileOpen)} className="text-foreground lg:hidden p-1.5 -mr-1.5 rounded-lg hover:bg-secondary/40 transition-colors" aria-label="Toggle menu">
+            {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
         </div>
 
@@ -136,7 +136,7 @@ const Navbar = () => {
               animate={{ opacity: 1, height: "auto" }}
               exit={{ opacity: 0, height: 0 }}
               transition={{ duration: 0.25 }}
-              className="border-t border-border/30 glass-strong lg:hidden overflow-hidden"
+              className="border-t border-border/30 glass-strong lg:hidden overflow-hidden max-h-[calc(100dvh-60px)] overflow-y-auto"
             >
               <div className="flex flex-col gap-1 p-4">
                 {navLinks.map((link) =>

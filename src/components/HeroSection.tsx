@@ -8,10 +8,10 @@ const HeroSection = () => {
   const { user } = useAuth();
 
   return (
-    <section className="relative min-h-screen flex items-center justify-center overflow-hidden bg-gradient-hero pt-24 md:pt-28">
+    <section className="relative min-h-[100dvh] flex items-center justify-center overflow-hidden bg-gradient-hero pt-28 md:pt-28">
       {/* Multi-layer ambient effects */}
       <div className="pointer-events-none absolute inset-0">
-        <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] md:w-[800px] h-[500px] md:h-[800px] rounded-full bg-primary/4 blur-[180px]" />
+        <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[300px] md:w-[800px] h-[300px] md:h-[800px] rounded-full bg-primary/4 blur-[120px] md:blur-[180px]" />
         <div className="absolute bottom-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-primary/20 to-transparent" />
         <div className="absolute inset-0 opacity-[0.02]" style={{
           backgroundImage: `linear-gradient(hsl(40 72% 52%) 1px, transparent 1px), linear-gradient(90deg, hsl(40 72% 52%) 1px, transparent 1px)`,
@@ -32,7 +32,7 @@ const HeroSection = () => {
               <span className="ml-1 h-1.5 w-1.5 rounded-full bg-profit-green animate-pulse" />
             </div>
 
-            <h1 className="mb-4 md:mb-6 font-display text-4xl sm:text-5xl md:text-7xl lg:text-8xl font-bold leading-[1.1] tracking-tight">
+            <h1 className="mb-3 md:mb-6 font-display text-3xl sm:text-5xl md:text-7xl lg:text-8xl font-bold leading-[1.08] tracking-tight">
               <span className="text-foreground">Institutional-Grade</span>
               <br />
               <span className="text-gradient-gold-shimmer">AI Trading</span>
@@ -83,7 +83,7 @@ const HeroSection = () => {
             initial={{ opacity: 0, y: 50 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.4, ease: [0.16, 1, 0.3, 1] }}
-            className="mt-16 md:mt-24 grid grid-cols-2 gap-3 md:gap-4 lg:grid-cols-4"
+            className="mt-10 md:mt-24 grid grid-cols-2 gap-2 md:gap-4 lg:grid-cols-4"
           >
             {[
               { icon: TrendingUp, label: "Monthly Returns", value: "70–100%", color: "text-profit-green" },

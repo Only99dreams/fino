@@ -34,18 +34,18 @@ const PortfolioStats = ({
   ];
 
   return (
-    <div className="grid grid-cols-4 md:grid-cols-8 gap-1.5 md:gap-2">
+    <div className="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-8 gap-2 md:gap-2">
       {stats.map((s, i) => (
         <motion.div
           key={i}
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: i * 0.03 }}
-          className="rounded-lg border border-border/40 bg-gradient-card p-2 md:p-3 text-center hover:border-primary/20 transition-all"
+          className="rounded-lg border border-border/40 bg-gradient-card p-2.5 md:p-3 text-center hover:border-primary/20 transition-all"
         >
           <s.icon className={`mx-auto h-3.5 w-3.5 mb-1 ${s.color}`} />
-          <div className={`text-xs md:text-sm font-bold font-mono ${s.color}`}>{s.value}</div>
-          <div className="text-[8px] md:text-[10px] text-muted-foreground">{s.label}</div>
+          <div className={`text-sm md:text-sm font-bold font-mono ${s.color} truncate`}>{s.value}</div>
+          <div className="text-[9px] md:text-[10px] text-muted-foreground">{s.label}</div>
         </motion.div>
       ))}
     </div>

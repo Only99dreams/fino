@@ -210,16 +210,16 @@ const Dashboard = () => {
   return (
     <div className="min-h-screen bg-background flex flex-col">
       <Navbar />
-      <main className="flex-1 pt-28 md:pt-28 px-2 md:px-4 pb-4">
+      <main className="flex-1 pt-24 md:pt-28 px-3 md:px-4 pb-4">
         {/* Header */}
-        <div className="flex items-center justify-between mb-3 mt-2">
-          <div>
-            <h1 className="text-lg md:text-xl font-bold text-foreground">
+        <div className="flex items-center justify-between mb-3 mt-1">
+          <div className="min-w-0 flex-1">
+            <h1 className="text-base md:text-xl font-bold text-foreground truncate">
               Trading Terminal
-              {profile?.full_name && <span className="text-muted-foreground font-normal text-sm ml-2">· {profile.full_name}</span>}
+              {profile?.full_name && <span className="hidden sm:inline text-muted-foreground font-normal text-sm ml-2">· {profile.full_name}</span>}
             </h1>
           </div>
-          <div className="flex gap-2">
+          <div className="flex gap-2 flex-shrink-0 ml-2">
             <Button
               size="sm"
               onClick={() => navigate("/deposit")}
@@ -246,18 +246,7 @@ const Dashboard = () => {
 
         {/* Main Terminal Grid */}
         <div className="grid grid-cols-1 lg:grid-cols-4 gap-3">
-          {/* Left sidebar — Bot controls */}
-          <div className="lg:col-span-1 space-y-3 order-2 lg:order-1">
-            <BotSelector onStartBot={handleStartBot} disabled={totalInvested <= 0} />
-            <ActiveBots
-              bots={bots}
-              onStopBot={handleStopBot}
-              onSelectBot={setSelectedBotId}
-              selectedBotId={selectedBotId}
-            />
-          </div>
-
-          {/* Center — Chart */}
+          {/* Center — Chart (shows first on mobile) */}
           <div className="lg:col-span-2 order-1 lg:order-2">
             <div className="rounded-xl border border-border/50 bg-gradient-card shadow-card overflow-hidden">
               <div className="flex items-center gap-2 px-3 py-2 border-b border-border/30">
@@ -269,13 +258,24 @@ const Dashboard = () => {
                   Live
                 </span>
               </div>
-              <TradingViewWidget symbol={activePair.tvSymbol} theme="dark" height={480} />
+              <TradingViewWidget symbol={activePair.tvSymbol} theme="dark" height={320} />
             </div>
           </div>
 
-          {/* Right — Live trades */}
+          {/* Bot controls (below chart on mobile, left sidebar on desktop) */}
+          <div className="lg:col-span-1 space-y-3 order-2 lg:order-1">
+            <BotSelector onStartBot={handleStartBot} disabled={totalInvested <= 0} />
+            <ActiveBots
+              bots={bots}
+              onStopBot={handleStopBot}
+              onSelectBot={setSelectedBotId}
+              selectedBotId={selectedBotId}
+            />
+          </div>
+
+          {/* Live trades (below bot controls on mobile) */}
           <div className="lg:col-span-1 order-3">
-            <div className="h-[540px]">
+            <div className="h-[360px] md:h-[540px]">
               <LiveTrades trades={trades} filter={tradeFilter} onFilterChange={setTradeFilter} />
             </div>
           </div>
@@ -283,12 +283,12 @@ const Dashboard = () => {
 
         {/* Bottom panels — tabbed */}
         <div className="mt-3">
-          <div className="flex gap-1 mb-2">
+          <div className="flex gap-1 mb-2 overflow-x-auto pb-1 -mx-1 px-1">
             {(["trades", "withdraw", "deposits", "referral"] as const).map((tab) => (
               <button
                 key={tab}
                 onClick={() => setActiveTab(tab)}
-                className={`px-3 py-1.5 text-xs font-semibold rounded-lg transition-all ${
+                className={`px-3 py-1.5 text-xs font-semibold rounded-lg transition-all whitespace-nowrap flex-shrink-0 ${
                   activeTab === tab
                     ? "bg-primary/15 text-primary border border-primary/30"
                     : "text-muted-foreground hover:text-foreground hover:bg-secondary/30"
