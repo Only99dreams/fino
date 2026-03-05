@@ -14,7 +14,7 @@ const FooterCompact = () => (
         </span>
       </Link>
       <p className="text-xs text-muted-foreground/70">
-        © 2026 FinovaAI. All rights reserved.
+        © 2022 FinovaAI. All rights reserved.
       </p>
     </div>
   </footer>

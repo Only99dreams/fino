@@ -98,7 +98,7 @@ const Footer = () => (
       {/* Bottom bar */}
       <div className="mt-10 md:mt-14 flex flex-col items-center gap-3 md:gap-4 border-t border-border/30 pt-6 md:pt-8 md:flex-row md:justify-between">
         <p className="text-[10px] md:text-xs text-muted-foreground/70">
-          © 2026 FinovaAI. All rights reserved.
+          © 2022 FinovaAI. All rights reserved.
         </p>
         <p className="text-[10px] md:text-xs text-muted-foreground/70 text-center md:text-right max-w-md">
           <span className="font-medium text-foreground/50">Disclaimer:</span> Trading involves risk. Past performance does not guarantee future results. Invest responsibly.
