@@ -10,7 +10,7 @@ const InvestmentPlans = () => {
   const bots = [
     {
       name: settings.plan_1_name || "Grid Bot",
-      amount: `$${Number(settings.plan_1_amount || 1000).toLocaleString()}`,
+      amount: `$${Number(settings.plan_1_amount || 250).toLocaleString()}`,
       description: settings.plan_1_description || "Automated grid trading that profits from sideways and volatile markets.",
       icon: Grid3X3,
       features: [
@@ -26,7 +26,7 @@ const InvestmentPlans = () => {
     },
     {
       name: settings.plan_2_name || "DCA Bot",
-      amount: `$${Number(settings.plan_2_amount || 2500).toLocaleString()}`,
+      amount: `$${Number(settings.plan_2_amount || 600).toLocaleString()}`,
       description: settings.plan_2_description || "Smart dollar-cost averaging that buys dips and maximises upside.",
       icon: TrendingUp,
       features: [
@@ -42,7 +42,7 @@ const InvestmentPlans = () => {
     },
     {
       name: settings.plan_3_name || "Scalping Bot",
-      amount: `$${Number(settings.plan_3_amount || 5000).toLocaleString()}`,
+      amount: `$${Number(settings.plan_3_amount || 1500).toLocaleString()}`,
       description: settings.plan_3_description || "High-frequency scalping for maximum profit on every micro-move.",
       icon: Zap,
       features: [
