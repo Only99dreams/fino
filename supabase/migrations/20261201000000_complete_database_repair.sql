@@ -403,7 +403,37 @@ CREATE POLICY "Admins can view all payment proofs" ON storage.objects FOR SELECT
   bucket_id = 'payment-proofs' AND public.has_role(auth.uid(), 'admin')
 );
 
--- 8. Done --------------------------------------------------------------------
+-- 8. Grants (fixes 403 "permission denied" on RLS-enabled tables) -----------
+GRANT USAGE ON SCHEMA public TO anon, authenticated;
+
+-- Read-only for signed-out visitors (public marketing pages + settings hook)
+GRANT SELECT ON public.platform_settings TO anon, authenticated;
+
+-- Signed-in users
+GRANT SELECT, INSERT, UPDATE, DELETE ON public.user_roles TO authenticated;
+GRANT SELECT, INSERT, UPDATE, DELETE ON public.profiles TO authenticated;
+GRANT SELECT, INSERT, UPDATE, DELETE ON public.deposits TO authenticated;
+GRANT SELECT, INSERT, UPDATE, DELETE ON public.investments TO authenticated;
+GRANT SELECT, INSERT, UPDATE, DELETE ON public.withdrawals TO authenticated;
+GRANT SELECT, INSERT, UPDATE, DELETE ON public.referral_bonuses TO authenticated;
+GRANT SELECT, INSERT, UPDATE, DELETE ON public.support_messages TO authenticated;
+
+-- Sequences (deposits.id may be bigint/serial)
+GRANT USAGE, SELECT ON ALL SEQUENCES IN SCHEMA public TO anon, authenticated;
+
+-- Helper + admin RPCs
+GRANT EXECUTE ON FUNCTION public.has_role(uuid, public.app_role) TO anon, authenticated;
+DO $$
+BEGIN
+  IF to_regprocedure('public.admin_create_user(text, text, text, boolean)') IS NOT NULL THEN
+    EXECUTE 'GRANT EXECUTE ON FUNCTION public.admin_create_user(text, text, text, boolean) TO authenticated';
+  END IF;
+  IF to_regprocedure('public.admin_update_user(uuid, text, text, text, boolean)') IS NOT NULL THEN
+    EXECUTE 'GRANT EXECUTE ON FUNCTION public.admin_update_user(uuid, text, text, text, boolean) TO authenticated';
+  END IF;
+END $$;
+
+-- 9. Done --------------------------------------------------------------------
 -- Canonical programs are now:
 --   Treasury Instruments     — Short duration — $5,000
 --   Public Infrastructure    — Long term      — $10,000
