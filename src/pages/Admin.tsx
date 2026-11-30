@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
-import { Users, DollarSign, CheckCircle, XCircle, BarChart3, ArrowDownToLine, ShieldCheck, ShieldOff, Settings, Save, Eye, Pencil, X, MessageCircle, Send } from "lucide-react";
+import { Users, UserPlus, DollarSign, CheckCircle, XCircle, BarChart3, ArrowDownToLine, ShieldCheck, ShieldOff, Settings, Save, Eye, Pencil, X, MessageCircle, Send } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
@@ -33,6 +33,13 @@ const Admin = () => {
   const [selectedChatUser, setSelectedChatUser] = useState<string | null>(null);
   const [adminReply, setAdminReply] = useState("");
   const [sendingReply, setSendingReply] = useState(false);
+  const [createUserOpen, setCreateUserOpen] = useState(false);
+  const [newUserName, setNewUserName] = useState("");
+  const [newUserEmail, setNewUserEmail] = useState("");
+  const [newUserPassword, setNewUserPassword] = useState("");
+  const [newUserIsAdmin, setNewUserIsAdmin] = useState(false);
+  const [creatingUser, setCreatingUser] = useState(false);
+  const [editPassword, setEditPassword] = useState("");
 
   // Inline edit state for deposits
   const [editingDepositId, setEditingDepositId] = useState<string | null>(null);
@@ -147,23 +154,60 @@ const Admin = () => {
     setSelectedUser(profile);
     setEditName(profile.full_name || "");
     setEditEmail(profile.email || "");
+    setEditPassword("");
     setEditingUser(false);
   };
 
   const handleSaveUser = async () => {
     if (!selectedUser) return;
-    const { error } = await supabase
-      .from("profiles")
-      .update({ full_name: editName, email: editEmail })
-      .eq("user_id", selectedUser.user_id);
+    const { error } = await (supabase as any).rpc("admin_update_user", {
+      p_user_id: selectedUser.user_id,
+      p_email: editEmail.trim(),
+      p_full_name: editName.trim(),
+      p_password: editPassword.trim() ? editPassword.trim() : null,
+    });
     if (error) {
       toast({ title: error.message, variant: "destructive" });
       return;
     }
-    toast({ title: "User profile updated!" });
+    toast({ title: "User account updated!" });
     setEditingUser(false);
+    setEditPassword("");
     fetchData();
-    setSelectedUser((prev: any) => prev ? { ...prev, full_name: editName, email: editEmail } : null);
+    setSelectedUser((prev: any) => prev ? { ...prev, full_name: editName.trim(), email: editEmail.trim() } : null);
+  };
+
+  const handleCreateUser = async () => {
+    if (!newUserEmail.trim()) {
+      toast({ title: "Enter an email address", variant: "destructive" });
+      return;
+    }
+    if (newUserPassword.length < 6) {
+      toast({ title: "Password must be at least 6 characters", variant: "destructive" });
+      return;
+    }
+
+    setCreatingUser(true);
+    const { error } = await (supabase as any).rpc("admin_create_user", {
+      p_email: newUserEmail.trim(),
+      p_password: newUserPassword,
+      p_full_name: newUserName.trim(),
+      p_is_admin: newUserIsAdmin,
+    });
+    setCreatingUser(false);
+
+    if (error) {
+      toast({ title: error.message, variant: "destructive" });
+      return;
+    }
+
+    toast({ title: "User account created!" });
+    setCreateUserOpen(false);
+    setNewUserName("");
+    setNewUserEmail("");
+    setNewUserPassword("");
+    setNewUserIsAdmin(false);
+    fetchData();
   };
 
   const [editingInvestmentId, setEditingInvestmentId] = useState<string | null>(null);
@@ -462,7 +506,17 @@ const Admin = () => {
           )}
 
           {tab === "users" && (
-            <div className="rounded-xl border border-border bg-card shadow-card overflow-hidden">
+            <>
+              <div className="mb-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+                <div>
+                  <h2 className="font-display text-xl text-foreground">User Accounts</h2>
+                  <p className="mono-label mt-1">Create and manage investor accounts</p>
+                </div>
+                <Button size="sm" onClick={() => setCreateUserOpen(true)} className="bg-primary font-semibold text-primary-foreground shadow-gold hover:bg-primary/90">
+                  <UserPlus className="mr-1.5 h-3.5 w-3.5" /> Create User
+                </Button>
+              </div>
+              <div className="rounded-xl border border-border bg-card shadow-card overflow-hidden">
               <div className="overflow-x-auto">
                 <table className="w-full text-xs md:text-sm">
                   <thead>
@@ -527,6 +581,7 @@ const Admin = () => {
                 </table>
               </div>
             </div>
+            </>
           )}
 
           {tab === "support" && (() => {
@@ -731,6 +786,41 @@ const Admin = () => {
         </motion.div>
 
         {/* User Detail Dialog */}
+        <Dialog open={createUserOpen} onOpenChange={(open) => { if (!open) setCreateUserOpen(false); }}>
+          <DialogContent className="max-w-md bg-card border-border">
+            <DialogHeader>
+              <DialogTitle className="font-display text-xl text-foreground">Create User Account</DialogTitle>
+            </DialogHeader>
+            <div className="space-y-4">
+              <div>
+                <label className="mono-label mb-2 block">Full Name</label>
+                <Input placeholder="Investor name" value={newUserName} onChange={(e) => setNewUserName(e.target.value)} />
+              </div>
+              <div>
+                <label className="mono-label mb-2 block">Email</label>
+                <Input type="email" placeholder="investor@example.com" value={newUserEmail} onChange={(e) => setNewUserEmail(e.target.value)} />
+              </div>
+              <div>
+                <label className="mono-label mb-2 block">Password</label>
+                <Input type="password" placeholder="At least 6 characters" value={newUserPassword} onChange={(e) => setNewUserPassword(e.target.value)} />
+              </div>
+              <label className="flex cursor-pointer items-center gap-2.5 rounded-md border border-primary/15 bg-primary/5 p-3">
+                <input
+                  type="checkbox"
+                  checked={newUserIsAdmin}
+                  onChange={(e) => setNewUserIsAdmin(e.target.checked)}
+                  className="h-4 w-4 accent-primary"
+                />
+                <span className="text-xs text-foreground">Grant administrator access</span>
+              </label>
+              <Button onClick={handleCreateUser} disabled={creatingUser} className="w-full bg-primary font-semibold text-primary-foreground shadow-gold hover:bg-primary/90">
+                <UserPlus className="mr-2 h-4 w-4" />
+                {creatingUser ? "Creating..." : "Create Account"}
+              </Button>
+            </div>
+          </DialogContent>
+        </Dialog>
+
         <Dialog open={!!selectedUser} onOpenChange={(open) => { if (!open) setSelectedUser(null); }}>
           <DialogContent className="max-w-2xl max-h-[85vh] overflow-y-auto bg-card border-border">
             <DialogHeader>
@@ -763,6 +853,10 @@ const Admin = () => {
                         <div>
                           <label className="mb-1 block text-xs font-medium text-muted-foreground">Email</label>
                           <Input value={editEmail} onChange={(e) => setEditEmail(e.target.value)} />
+                        </div>
+                        <div>
+                          <label className="mb-1 block text-xs font-medium text-muted-foreground">New Password (leave blank to keep current)</label>
+                          <Input type="password" placeholder="At least 6 characters" value={editPassword} onChange={(e) => setEditPassword(e.target.value)} />
                         </div>
                         <Button size="sm" onClick={handleSaveUser} className="bg-primary text-primary-foreground">
                           <Save className="mr-1 h-3 w-3" /> Save Changes
