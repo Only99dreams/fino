@@ -4,12 +4,21 @@
 --   Sovereign Allocations     (Diversified)    — $30,000
 --   Government-linked Assets  (Curated)        — bespoke option, not a priced tier
 -- This migration syncs both new and existing databases.
+-- The table guard lets it run before the original settings migration.
+
+CREATE TABLE IF NOT EXISTS public.platform_settings (
+  id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+  key text UNIQUE NOT NULL,
+  value text NOT NULL,
+  updated_at timestamptz NOT NULL DEFAULT now(),
+  updated_by uuid
+);
 
 INSERT INTO public.platform_settings (key, value, updated_at)
 VALUES
   ('platform_name', 'FinovaAI', now()),
   ('support_email', 'support@finovaai.com', now()),
-  ('disclaimer', 'Government backing applies to eligible programs only and does not guarantee returns. Investing involves risk. Past performance does not guarantee future results.'),
+  ('disclaimer', 'Government backing applies to eligible programs only and does not guarantee returns. Past performance does not guarantee future results.'),
   ('plan_1_name', 'Treasury Instruments', now()),
   ('plan_1_amount', '5000', now()),
   ('plan_1_description', 'Short duration exposure to government-backed treasury instruments with transparent reporting.', now()),
