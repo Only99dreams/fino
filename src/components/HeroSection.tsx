@@ -1,60 +1,78 @@
 import { motion } from "framer-motion";
-import { ArrowRight, Bot, Landmark, ShieldCheck, TrendingUp, Users, LogIn } from "lucide-react";
+import {
+  ArrowRight,
+  Bot,
+  Building2,
+  Landmark,
+  LogIn,
+  MessageSquare,
+  ShieldCheck,
+  TrendingUp,
+  Users,
+} from "lucide-react";
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { useAuth } from "@/contexts/AuthContext";
+import GovSeal from "./GovSeal";
+
+const programs = [
+  { name: "Treasury Instruments", tag: "Short duration", icon: Landmark },
+  { name: "Public Infrastructure", tag: "Long term", icon: Building2 },
+  { name: "Sovereign Allocations", tag: "Diversified", icon: ShieldCheck },
+  { name: "Government-linked Assets", tag: "Curated", icon: MessageSquare },
+];
+
+const stats = [
+  { icon: ShieldCheck, label: "Program Backing", value: "Government", color: "text-primary" },
+  { icon: TrendingUp, label: "Your Share", value: "70%", color: "text-primary" },
+  { icon: Bot, label: "Monitoring", value: "24/7 AI", color: "text-foreground" },
+  { icon: Users, label: "Active Investors", value: "2,400+", color: "text-foreground" },
+];
 
 const HeroSection = () => {
   const { user } = useAuth();
 
   return (
-    <section className="relative min-h-[100dvh] flex items-center justify-center overflow-hidden bg-gradient-hero pt-28 md:pt-28">
-      {/* Multi-layer ambient effects */}
-      <div className="pointer-events-none absolute inset-0">
-        <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[300px] md:w-[800px] h-[300px] md:h-[800px] rounded-full bg-primary/4 blur-[120px] md:blur-[180px]" />
-        <div className="absolute bottom-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-primary/20 to-transparent" />
-        <div className="absolute inset-0 opacity-[0.02]" style={{
-          backgroundImage: `linear-gradient(hsl(40 72% 52%) 1px, transparent 1px), linear-gradient(90deg, hsl(40 72% 52%) 1px, transparent 1px)`,
-          backgroundSize: '60px 60px'
-        }} />
+    <section className="relative overflow-hidden bg-gradient-hero pt-28 md:pt-36 pb-16 md:pb-24">
+      <div className="pointer-events-none absolute inset-0 bg-official-grid opacity-60" />
+      <div className="pointer-events-none absolute inset-0 bg-official-rules opacity-30" />
+      <div className="pointer-events-none absolute -right-24 top-24 hidden lg:block">
+        <GovSeal size="lg" subdued />
       </div>
 
-      <div className="container relative z-10 mx-auto px-4 py-12 md:py-20">
-        <div className="mx-auto max-w-5xl text-center">
+      <div className="container relative z-10 mx-auto px-4">
+        <div className="grid items-center gap-12 lg:grid-cols-[1.15fr_0.85fr] lg:gap-16">
           <motion.div
-            initial={{ opacity: 0, y: 30 }}
+            initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+            transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
           >
-            <div className="mb-6 md:mb-8 inline-flex items-center gap-2 rounded-full border border-primary/20 bg-primary/5 px-4 md:px-5 py-2 text-xs md:text-sm font-medium text-primary backdrop-blur-sm">
-              <Landmark className="h-3.5 w-3.5 md:h-4 md:w-4" />
-              <span className="tracking-wide">Government-Backed Investment Programs</span>
-              <span className="ml-1 h-1.5 w-1.5 rounded-full bg-profit-green animate-pulse" />
+            <div className="mb-6 flex items-center gap-3">
+              <span className="h-px w-10 bg-primary/60" />
+              <span className="section-label">Investment Program Overview</span>
             </div>
 
-            <h1 className="mb-3 md:mb-6 font-display text-3xl sm:text-5xl md:text-7xl lg:text-8xl font-bold leading-[1.08] tracking-tight">
-              <span className="text-foreground">Government-Backed</span>
-              <br />
-              <span className="text-gradient-gold-shimmer">Investments</span>
+            <h1 className="max-w-3xl font-display text-4xl leading-[1.08] text-foreground sm:text-5xl md:text-6xl lg:text-7xl">
+              Government-backed investments,
+              <span className="mt-1 block text-primary">built with discipline.</span>
             </h1>
 
-            <p className="mx-auto mb-8 md:mb-10 max-w-2xl text-base md:text-lg lg:text-xl leading-relaxed text-muted-foreground px-2">
-              Invest in <span className="text-primary font-medium">public-sector and sovereign programs</span> with
-              {" "}<span className="text-profit-green font-medium">AI-assisted monitoring</span> and transparent reporting
-              at every step.
+            <p className="mt-6 max-w-2xl text-sm leading-relaxed text-muted-foreground md:text-base">
+              Access treasury, infrastructure, sovereign, and curated government-linked programs with
+              AI-assisted monitoring, clear reporting, and a single portfolio view.
             </p>
 
-            <div className="flex flex-col items-center gap-3 sm:flex-row sm:justify-center">
+            <div className="mt-8 flex flex-col items-stretch gap-3 sm:flex-row sm:items-center">
               {user ? (
                 <>
                   <Link to="/deposit">
-                    <Button size="lg" className="w-full sm:w-auto bg-gradient-gold text-primary-foreground font-bold text-base px-8 md:px-10 py-5 md:py-6 shadow-gold-intense glow-gold hover:opacity-90 transition-all duration-300 hover:scale-[1.02]">
+                    <Button className="w-full bg-primary px-7 font-semibold text-primary-foreground shadow-gold hover:bg-primary/90 sm:w-auto">
                       Begin Investing
-                      <ArrowRight className="ml-2 h-5 w-5" />
+                      <ArrowRight className="ml-2 h-4 w-4" />
                     </Button>
                   </Link>
                   <Link to="/dashboard">
-                    <Button size="lg" variant="outline" className="w-full sm:w-auto border-border/50 text-foreground font-medium text-base px-8 md:px-10 py-5 md:py-6 hover:bg-secondary/50 hover:border-primary/30 transition-all duration-300">
+                    <Button variant="outline" className="w-full border-primary/25 text-foreground hover:border-primary/50 hover:bg-primary/5 sm:w-auto">
                       View Portfolio
                     </Button>
                   </Link>
@@ -62,53 +80,87 @@ const HeroSection = () => {
               ) : (
                 <>
                   <Link to="/auth">
-                    <Button size="lg" className="w-full sm:w-auto bg-gradient-gold text-primary-foreground font-bold text-base px-8 md:px-10 py-5 md:py-6 shadow-gold-intense glow-gold hover:opacity-90 transition-all duration-300 hover:scale-[1.02]">
-                      Get Started Free
-                      <ArrowRight className="ml-2 h-5 w-5" />
+                    <Button className="w-full bg-primary px-7 font-semibold text-primary-foreground shadow-gold hover:bg-primary/90 sm:w-auto">
+                      Get Started
+                      <ArrowRight className="ml-2 h-4 w-4" />
                     </Button>
                   </Link>
                   <Link to="/auth">
-                    <Button size="lg" variant="outline" className="w-full sm:w-auto border-border/50 text-foreground font-medium text-base px-8 md:px-10 py-5 md:py-6 hover:bg-secondary/50 hover:border-primary/30 transition-all duration-300">
+                    <Button variant="outline" className="w-full border-primary/25 text-foreground hover:border-primary/50 hover:bg-primary/5 sm:w-auto">
                       <LogIn className="mr-2 h-4 w-4" />
-                      Log In
+                      Secure Sign In
                     </Button>
                   </Link>
                 </>
               )}
             </div>
+
+            <div className="mt-10 grid max-w-2xl grid-cols-2 gap-px border border-primary/15 bg-primary/10">
+              {stats.map((stat, i) => (
+                <motion.div
+                  key={stat.label}
+                  initial={{ opacity: 0, y: 14 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: 0.35 + i * 0.08 }}
+                  className="bg-background/85 p-4 md:p-5"
+                >
+                  <stat.icon className="mb-3 h-4 w-4 text-primary/70" strokeWidth={1.6} />
+                  <div className={`font-display text-xl font-semibold md:text-2xl ${stat.color}`}>{stat.value}</div>
+                  <div className="mono-label mt-1.5">{stat.label}</div>
+                </motion.div>
+              ))}
+            </div>
           </motion.div>
 
-          {/* Program highlights */}
           <motion.div
-            initial={{ opacity: 0, y: 50 }}
+            initial={{ opacity: 0, y: 28 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.4, ease: [0.16, 1, 0.3, 1] }}
-            className="mt-10 md:mt-24 grid grid-cols-2 gap-2 md:gap-4 lg:grid-cols-4"
+            transition={{ duration: 0.7, delay: 0.18, ease: [0.16, 1, 0.3, 1] }}
+            className="institution-card p-5 md:p-7"
           >
-            {[
-              { icon: ShieldCheck, label: "Program Backing", value: "Government", color: "text-profit-green" },
-              { icon: TrendingUp, label: "Your Share", value: "70%", color: "text-primary" },
-              { icon: Bot, label: "Portfolio Monitoring", value: "24/7 AI", color: "text-foreground" },
-              { icon: Users, label: "Active Investors", value: "2,400+", color: "text-primary" },
-            ].map((stat, i) => (
-              <motion.div
-                key={i}
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.5 + i * 0.1 }}
-                className="group rounded-xl md:rounded-2xl border border-border/50 bg-gradient-card p-4 md:p-6 shadow-card transition-all duration-500 hover:border-primary/20 hover:shadow-gold"
-              >
-                <stat.icon className="mb-2 md:mb-3 h-4 w-4 md:h-5 md:w-5 text-primary/60 transition-colors group-hover:text-primary" />
-                <div className={`text-xl md:text-2xl font-bold tracking-tight ${stat.color}`}>{stat.value}</div>
-                <div className="text-[10px] md:text-xs font-medium uppercase tracking-widest text-muted-foreground">{stat.label}</div>
-              </motion.div>
-            ))}
-          </motion.div>
+            <div className="flex items-start justify-between gap-4 border-b border-primary/15 pb-5">
+              <div>
+                <p className="font-mono text-[9px] uppercase tracking-[0.28em] text-primary/75">
+                  Program Brief
+                </p>
+                <h2 className="mt-2 font-display text-2xl text-foreground md:text-3xl">
+                  Investment Mandate
+                </h2>
+              </div>
+              <GovSeal size="sm" />
+            </div>
 
-          <p className="mt-4 text-[10px] md:text-xs text-muted-foreground/60">
-            Government backing applies to eligible programs only. Investing involves risk.
-          </p>
+            <div className="divide-y divide-primary/10">
+              {programs.map((program, i) => (
+                <div key={program.name} className="flex items-center gap-3 py-3.5">
+                  <span className="font-mono text-[9px] tracking-[0.2em] text-primary/60">
+                    0{i + 1}
+                  </span>
+                  <program.icon className="h-4 w-4 text-primary/80" strokeWidth={1.6} />
+                  <span className="flex-1 text-xs font-medium text-foreground md:text-sm">
+                    {program.name}
+                  </span>
+                  <span className="font-mono text-[9px] uppercase tracking-[0.16em] text-muted-foreground">
+                    {program.tag}
+                  </span>
+                </div>
+              ))}
+            </div>
+
+            <div className="mt-4 border border-primary/15 bg-primary/5 p-4">
+              <p className="font-mono text-[9px] uppercase tracking-[0.24em] text-primary/75">
+                Oversight
+              </p>
+              <p className="mt-2 text-xs leading-relaxed text-muted-foreground">
+                Every allocation is reviewed, recorded, and reported through one secure portfolio dashboard.
+              </p>
+            </div>
+          </motion.div>
         </div>
+
+        <p className="mt-8 text-[10px] text-muted-foreground/60 md:text-xs">
+          Government backing applies to eligible programs only. Investing involves risk.
+        </p>
       </div>
     </section>
   );

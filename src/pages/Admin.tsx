@@ -249,8 +249,14 @@ const Admin = () => {
       <Navbar />
       <main className="container mx-auto px-4 pt-28 pb-12">
         <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}>
-          <h1 className="mb-2 text-2xl md:text-3xl font-bold text-foreground">Admin Panel</h1>
-          <p className="mb-6 md:mb-8 text-sm md:text-base text-muted-foreground">Manage deposits, withdrawals, users, and government-backed investment programs</p>
+          <div className="mb-3 flex items-center gap-3">
+            <span className="h-px w-8 bg-primary/60" />
+            <span className="section-label">Operations Console</span>
+          </div>
+          <h1 className="mb-2 font-display text-3xl text-foreground md:text-4xl">Admin Panel</h1>
+          <p className="mb-8 text-sm leading-relaxed text-muted-foreground md:text-base">
+            Manage deposits, withdrawals, users, and government-backed investment programs
+          </p>
 
           {/* Stats - responsive */}
           <div className="mb-6 md:mb-8 grid grid-cols-2 gap-3 md:gap-4 md:grid-cols-5">
@@ -261,10 +267,10 @@ const Admin = () => {
               { label: "Pending Withdrawals", value: pendingWithdrawals.length.toString(), icon: ArrowDownToLine, color: "text-primary" },
               { label: `Program Fees (${platformShare}%)`, value: `$${(totalInvested * platformShare / 100).toFixed(0)}`, icon: DollarSign, color: "text-profit-green" },
             ].map((s, i) => (
-              <div key={i} className="rounded-xl border border-border bg-card p-3 md:p-4 shadow-card">
-                <s.icon className={`mb-1.5 md:mb-2 h-4 w-4 md:h-5 md:w-5 ${s.color}`} />
-                <div className={`text-lg md:text-xl font-bold ${s.color}`}>{s.value}</div>
-                <div className="text-[10px] md:text-xs text-muted-foreground">{s.label}</div>
+              <div key={i} className="rounded-md border border-primary/15 bg-card/70 p-3 md:p-4">
+                <s.icon className={`mb-2 h-4 w-4 md:h-5 md:w-5 ${s.color}`} strokeWidth={1.6} />
+                <div className={`font-display text-xl font-semibold ${s.color}`}>{s.value}</div>
+                <div className="mono-label mt-1.5">{s.label}</div>
               </div>
             ))}
           </div>

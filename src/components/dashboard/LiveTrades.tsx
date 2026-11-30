@@ -12,7 +12,7 @@ const LiveTrades = ({ trades, filter, onFilterChange }: LiveTradesProps) => {
   const filtered = filter === "all" ? trades : trades.filter((t) => t.status === filter);
 
   return (
-    <div className="rounded-xl border border-border/50 bg-gradient-card shadow-card overflow-hidden h-full flex flex-col">
+    <div className="institution-card overflow-hidden h-full flex flex-col">
       <div className="flex items-center justify-between p-3 md:p-4 border-b border-border/30">
         <div className="flex items-center gap-2">
           <Activity className="h-4 w-4 text-primary" />

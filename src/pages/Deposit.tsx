@@ -86,46 +86,54 @@ const Deposit = () => {
       <Navbar />
       <main className="container mx-auto max-w-2xl px-4 pt-24 md:pt-28 pb-12">
         <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}>
-          <div className="mb-2 flex items-center gap-2">
-            <Landmark className="h-5 w-5 text-primary" />
-            <h1 className="text-2xl md:text-3xl font-bold text-foreground">Fund Your Investment</h1>
+          <div className="mb-3 flex items-center gap-3">
+            <span className="h-px w-8 bg-primary/60" />
+            <span className="section-label">Capital Allocation</span>
           </div>
-          <p className="mb-6 md:mb-8 text-sm md:text-base text-muted-foreground">
+          <div className="mb-2 flex items-center gap-3">
+            <Landmark className="h-5 w-5 text-primary" strokeWidth={1.6} />
+            <h1 className="font-display text-3xl text-foreground md:text-4xl">Fund Your Investment</h1>
+          </div>
+          <p className="mb-8 text-sm leading-relaxed text-muted-foreground md:text-base">
             Choose a government-backed program, send USDT (TRC20), and upload proof of payment
           </p>
 
           <div className="mb-8">
-            <label className="mb-3 block text-sm font-medium text-foreground">Select Investment Program</label>
+            <label className="section-label mb-3 block">Select Investment Program</label>
             <div className="grid grid-cols-2 gap-2 sm:gap-3 sm:grid-cols-4">
               {plans.map((plan, i) => (
                 <button key={i} onClick={() => { setSelectedPlan(i); setIsCustom(false); }}
-                  className={`rounded-xl border p-3 md:p-4 text-center transition-all ${
-                    !isCustom && selectedPlan === i ? "border-primary bg-primary/10 shadow-gold" : "border-border bg-card hover:border-primary/30"
+                  className={`rounded-md border p-3 text-center transition-all md:p-4 ${
+                    !isCustom && selectedPlan === i
+                      ? "border-primary bg-primary/10 shadow-gold"
+                      : "border-primary/15 bg-card/70 hover:border-primary/40"
                   }`}>
-                  <div className="text-[10px] md:text-xs font-medium text-muted-foreground">{plan.label}</div>
-                  <div className={`text-xl md:text-2xl font-bold ${!isCustom && selectedPlan === i ? "text-primary" : "text-foreground"}`}>
+                  <div className="mono-label mb-2">Program 0{i + 1}</div>
+                  <div className="text-[10px] font-medium leading-tight text-muted-foreground md:text-xs">{plan.label}</div>
+                  <div className={`mt-2 font-display text-xl font-semibold md:text-2xl ${!isCustom && selectedPlan === i ? "text-primary" : "text-foreground"}`}>
                     ${plan.amount.toLocaleString()}
                   </div>
                 </button>
               ))}
               <button onClick={() => setIsCustom(true)}
-                className={`rounded-xl border p-3 md:p-4 text-center transition-all ${
-                  isCustom ? "border-primary bg-primary/10 shadow-gold" : "border-border bg-card hover:border-primary/30"
+                className={`rounded-md border p-3 text-center transition-all md:p-4 ${
+                  isCustom ? "border-primary bg-primary/10 shadow-gold" : "border-primary/15 bg-card/70 hover:border-primary/40"
                 }`}>
-                <div className="text-[10px] md:text-xs font-medium text-muted-foreground leading-tight">Government-linked Assets</div>
-                <div className={`text-xs md:text-sm font-bold ${isCustom ? "text-primary" : "text-foreground"}`}>Curated</div>
+                <div className="mono-label mb-2">Program 04</div>
+                <div className="text-[10px] font-medium leading-tight text-muted-foreground md:text-xs">Government-linked Assets</div>
+                <div className={`mt-2 text-xs font-semibold uppercase tracking-[0.16em] ${isCustom ? "text-primary" : "text-foreground"}`}>Curated</div>
               </button>
             </div>
             {isCustom && (
               <div className="mt-3">
                 <label className="mb-1 block text-xs font-medium text-muted-foreground">Curated allocation amount (USD)</label>
                 <Input type="number" min={1} placeholder="e.g. 750" value={customAmount} onChange={(e) => setCustomAmount(e.target.value)}
-                  className="font-mono text-lg bg-background border-border" />
+                  className="border-primary/15 bg-background font-mono text-lg" />
               </div>
             )}
           </div>
 
-          <div className="mb-8 rounded-xl border border-border bg-card p-6 shadow-card">
+          <div className="institution-card mb-8 p-6">
             <div className="mb-2 flex items-center gap-2">
               <AlertCircle className="h-4 w-4 text-primary" />
               <span className="text-sm font-semibold text-foreground">Send USDT (TRC20 Network Only)</span>
@@ -133,9 +141,9 @@ const Deposit = () => {
             <p className="mb-4 text-xs text-muted-foreground">
               Send exactly <span className="text-primary font-bold">${isCustom ? (Number(customAmount) || 0).toLocaleString() : plans[selectedPlan].amount.toLocaleString()} USDT</span> to the address below.
             </p>
-            <div className="flex items-center gap-2 rounded-lg border border-border bg-secondary p-2.5 md:p-3">
+            <div className="flex items-center gap-2 rounded-md border border-primary/15 bg-secondary/50 p-2.5 md:p-3">
               <code className="flex-1 break-all font-mono text-[11px] md:text-sm text-foreground leading-relaxed">{walletAddress}</code>
-              <button onClick={handleCopy} className="rounded-lg bg-primary/10 p-2 hover:bg-primary/20 transition-colors flex-shrink-0">
+              <button onClick={handleCopy} className="flex-shrink-0 rounded-md border border-primary/20 bg-primary/10 p-2 transition-colors hover:bg-primary/20">
                 <Copy className="h-4 w-4 text-primary" />
               </button>
             </div>
@@ -145,9 +153,9 @@ const Deposit = () => {
           </div>
 
           {!submitted ? (
-            <div className="rounded-xl border border-border bg-card p-6 shadow-card">
+            <div className="institution-card p-6">
               <h3 className="mb-4 font-semibold text-foreground">Upload Proof of Payment</h3>
-              <label className="mb-4 flex cursor-pointer flex-col items-center gap-3 rounded-xl border-2 border-dashed border-border p-8 transition-colors hover:border-primary/50">
+              <label className="mb-4 flex cursor-pointer flex-col items-center gap-3 rounded-md border border-dashed border-primary/25 bg-secondary/20 p-8 text-center transition-colors hover:border-primary/50 hover:bg-primary/5">
                 <Upload className="h-8 w-8 text-muted-foreground" />
                 <span className="text-sm text-muted-foreground">
                   {proofFile ? proofFile.name : "Click to upload screenshot or transaction ID"}
@@ -155,7 +163,7 @@ const Deposit = () => {
                 <Input type="file" accept="image/*" className="hidden" onChange={(e) => setProofFile(e.target.files?.[0] || null)} />
               </label>
               <Button onClick={handleSubmit} disabled={uploading}
-                className="w-full bg-gradient-gold text-primary-foreground font-bold hover:opacity-90 shadow-gold">
+                className="w-full bg-primary font-semibold text-primary-foreground shadow-gold hover:bg-primary/90">
                 {uploading ? "Uploading..." : "Submit Payment Proof"}
               </Button>
             </div>

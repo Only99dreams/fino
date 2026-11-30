@@ -41,11 +41,11 @@ const PortfolioStats = ({
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: i * 0.03 }}
-          className="rounded-lg border border-border/40 bg-gradient-card p-2.5 md:p-3 text-center hover:border-primary/20 transition-all"
+          className="rounded-md border border-primary/15 bg-card/70 p-2.5 text-center transition-colors hover:border-primary/35 md:p-3"
         >
-          <s.icon className={`mx-auto h-3.5 w-3.5 mb-1 ${s.color}`} />
-          <div className={`text-sm md:text-sm font-bold font-mono ${s.color} truncate`}>{s.value}</div>
-          <div className="text-[9px] md:text-[10px] text-muted-foreground">{s.label}</div>
+          <s.icon className={`mx-auto mb-1.5 h-3.5 w-3.5 ${s.color}`} strokeWidth={1.6} />
+          <div className={`truncate font-mono text-sm font-semibold ${s.color}`}>{s.value}</div>
+          <div className="mono-label mt-1.5">{s.label}</div>
         </motion.div>
       ))}
     </div>

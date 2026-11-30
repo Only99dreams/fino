@@ -213,19 +213,23 @@ const Dashboard = () => {
       <Navbar />
       <main className="flex-1 pt-24 md:pt-28 px-3 md:px-4 pb-4">
         {/* Header */}
-        <div className="flex items-center justify-between mb-3 mt-1">
+        <div className="mb-4 mt-1 flex items-end justify-between gap-3">
           <div className="min-w-0 flex-1">
-            <h1 className="text-base md:text-xl font-bold text-foreground truncate flex items-center gap-1.5">
-              <Landmark className="h-4 w-4 text-primary flex-shrink-0" />
+            <div className="mb-2 flex items-center gap-3">
+              <span className="h-px w-8 bg-primary/60" />
+              <span className="section-label">Portfolio Overview</span>
+            </div>
+            <h1 className="flex truncate items-center gap-2 font-display text-xl text-foreground md:text-2xl">
+              <Landmark className="h-4 w-4 flex-shrink-0 text-primary" strokeWidth={1.6} />
               Investment Portfolio
-              {profile?.full_name && <span className="hidden sm:inline text-muted-foreground font-normal text-sm ml-2">· {profile.full_name}</span>}
+              {profile?.full_name && <span className="ml-2 hidden text-sm font-normal text-muted-foreground sm:inline">· {profile.full_name}</span>}
             </h1>
           </div>
           <div className="flex gap-2 flex-shrink-0 ml-2">
             <Button
               size="sm"
               onClick={() => navigate("/deposit")}
-              className="bg-gradient-gold text-primary-foreground font-semibold hover:opacity-90 text-xs h-8"
+              className="bg-primary font-semibold text-primary-foreground hover:bg-primary/90 text-xs h-8"
             >
               <DollarSign className="mr-1 h-3.5 w-3.5" /> Deposit
             </Button>
@@ -250,7 +254,7 @@ const Dashboard = () => {
         <div className="grid grid-cols-1 lg:grid-cols-4 gap-3">
           {/* Center — Chart (shows first on mobile) */}
           <div className="lg:col-span-2 order-1 lg:order-2">
-            <div className="rounded-xl border border-border/50 bg-gradient-card shadow-card overflow-hidden">
+            <div className="institution-card overflow-hidden">
               <div className="flex items-center gap-2 px-3 py-2 border-b border-border/30">
                 <CandlestickChart className="h-4 w-4 text-primary" />
                 <span className="text-xs font-bold text-foreground">{activePair.symbol}</span>
@@ -304,7 +308,7 @@ const Dashboard = () => {
           {/* Activity tab */}
           {activeTab === "trades" && (
             <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }}
-              className="rounded-xl border border-border/50 bg-gradient-card shadow-card overflow-hidden">
+              className="institution-card overflow-hidden">
               <div className="overflow-x-auto">
                 <table className="w-full text-xs">
                   <thead>
@@ -354,7 +358,7 @@ const Dashboard = () => {
           {/* Withdraw tab */}
           {activeTab === "withdraw" && (
             <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }}
-              className="rounded-xl border border-border/50 bg-gradient-card p-4 shadow-card">
+              className="institution-card p-4">
               <div className="flex items-center justify-between mb-3">
                 <div>
                   <h2 className="text-sm font-bold text-foreground">Withdraw Returns</h2>
@@ -363,7 +367,7 @@ const Dashboard = () => {
                   </p>
                 </div>
                 {!showWithdrawForm && availableProfit > 0 && (
-                  <Button onClick={() => setShowWithdrawForm(true)} size="sm" className="bg-gradient-gold text-primary-foreground font-semibold hover:opacity-90 text-xs h-8">
+                  <Button onClick={() => setShowWithdrawForm(true)} size="sm" className="bg-primary font-semibold text-primary-foreground hover:bg-primary/90 text-xs h-8">
                     <ArrowDownToLine className="mr-1 h-3.5 w-3.5" /> Withdraw
                   </Button>
                 )}
@@ -392,7 +396,7 @@ const Dashboard = () => {
                     </div>
                   </div>
                   <div className="flex gap-2">
-                    <Button onClick={handleWithdraw} disabled={submitting} size="sm" className="bg-gradient-gold text-primary-foreground font-semibold hover:opacity-90 text-xs h-8">
+                    <Button onClick={handleWithdraw} disabled={submitting} size="sm" className="bg-primary font-semibold text-primary-foreground hover:bg-primary/90 text-xs h-8">
                       {submitting ? "Submitting..." : "Submit"}
                     </Button>
                     <Button variant="outline" size="sm" onClick={() => setShowWithdrawForm(false)} className="border-border/50 text-muted-foreground text-xs h-8">Cancel</Button>
@@ -436,7 +440,7 @@ const Dashboard = () => {
           {/* Deposits tab */}
           {activeTab === "deposits" && (
             <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }}
-              className="rounded-xl border border-border/50 bg-gradient-card shadow-card overflow-hidden">
+              className="institution-card overflow-hidden">
               {deposits.length > 0 ? (
                 <div className="overflow-x-auto">
                   <table className="w-full text-xs">
@@ -475,7 +479,7 @@ const Dashboard = () => {
           {/* Referral tab */}
           {activeTab === "referral" && (
             <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }}
-              className="rounded-xl border border-border/50 bg-gradient-card p-4 shadow-card">
+              className="institution-card p-4">
               <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-4">
                 <div className="flex-1">
                   <div className="flex items-center gap-2 mb-1">

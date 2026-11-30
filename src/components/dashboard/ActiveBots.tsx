@@ -21,7 +21,7 @@ const ActiveBots = ({ bots, onStopBot, onSelectBot, selectedBotId }: ActiveBotsP
 
   if (runningBots.length === 0) {
     return (
-      <div className="rounded-xl border border-border/50 bg-gradient-card p-4 shadow-card">
+      <div className="institution-card p-4">
         <div className="flex items-center gap-2 mb-3">
           <Activity className="h-4 w-4 text-muted-foreground" />
           <span className="text-sm font-bold text-foreground">Active Allocations</span>
@@ -36,7 +36,7 @@ const ActiveBots = ({ bots, onStopBot, onSelectBot, selectedBotId }: ActiveBotsP
   }
 
   return (
-    <div className="rounded-xl border border-border/50 bg-gradient-card shadow-card overflow-hidden">
+    <div className="institution-card overflow-hidden">
       <div className="flex items-center gap-2 p-3 md:p-4 border-b border-border/30">
         <Activity className="h-4 w-4 text-profit-green" />
         <span className="text-sm font-bold text-foreground">Active Allocations</span>

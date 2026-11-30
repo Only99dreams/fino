@@ -3,6 +3,7 @@ import { Check, Landmark, Building2, ShieldCheck, MessageSquare } from "lucide-r
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { usePlatformSettings } from "@/hooks/usePlatformSettings";
+import GovSeal from "./GovSeal";
 
 const InvestmentPlans = () => {
   const { settings, loading } = usePlatformSettings();
@@ -21,7 +22,6 @@ const InvestmentPlans = () => {
         "5% referral bonus",
       ],
       popular: false,
-      accent: "border-border/50",
       tag: "Short duration",
     },
     {
@@ -37,7 +37,6 @@ const InvestmentPlans = () => {
         "Enhanced referral bonus",
       ],
       popular: true,
-      accent: "border-primary/40",
       tag: "Long term",
     },
     {
@@ -53,7 +52,6 @@ const InvestmentPlans = () => {
         "Highest referral tier",
       ],
       popular: false,
-      accent: "border-border/50",
       tag: "Diversified",
     },
   ];
@@ -62,68 +60,78 @@ const InvestmentPlans = () => {
 
   return (
     <section id="plans" className="relative py-16 md:py-28 bg-gradient-luxury">
-      <div className="pointer-events-none absolute inset-0">
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[400px] md:w-[600px] h-[300px] md:h-[400px] rounded-full bg-primary/3 blur-[150px]" />
-      </div>
+      <div className="pointer-events-none absolute inset-0 bg-official-grid opacity-40" />
+      <div className="official-divider absolute top-0 left-0 right-0" />
 
       <div className="container relative z-10 mx-auto px-4">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="mx-auto mb-10 md:mb-16 max-w-2xl text-center"
+          className="mx-auto mb-10 max-w-2xl text-center md:mb-16"
         >
-          <p className="mb-2 md:mb-3 text-[10px] md:text-xs font-semibold uppercase tracking-[0.2em] text-primary">Investment Programs</p>
-          <h2 className="mb-3 md:mb-4 font-display text-3xl md:text-4xl lg:text-5xl font-bold">
-            <span className="text-gradient-gold">Government-Backed</span>{" "}
-            <span className="text-foreground">Portfolios</span>
+          <div className="mx-auto mb-4 h-px w-16 bg-primary/60" />
+          <p className="section-label">Investment Programs</p>
+          <h2 className="mt-4 font-display text-3xl text-foreground md:text-4xl lg:text-5xl">
+            Government-backed portfolios
           </h2>
-          <p className="text-muted-foreground text-sm md:text-lg px-2">
+          <p className="mt-4 text-sm leading-relaxed text-muted-foreground md:text-base">
             Choose a program, fund your account, and track your portfolio — with AI-assisted monitoring working behind the scenes.
           </p>
         </motion.div>
 
-        <div className="mx-auto grid max-w-5xl grid-cols-1 gap-4 md:gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mx-auto grid max-w-5xl grid-cols-1 gap-4 sm:grid-cols-2 md:gap-6 lg:grid-cols-3">
           {plans.map((plan, i) => (
             <motion.div
               key={i}
-              initial={{ opacity: 0, y: 30 }}
+              initial={{ opacity: 0, y: 26 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ delay: i * 0.12 }}
-              className={`group relative overflow-hidden rounded-xl md:rounded-2xl border ${plan.accent} p-6 md:p-8 shadow-card transition-all duration-500 hover:shadow-gold hover:border-primary/30 ${
-                plan.popular
-                  ? "bg-gradient-card glow-gold sm:scale-[1.02]"
-                  : "bg-gradient-card"
+              transition={{ delay: i * 0.1 }}
+              className={`institution-card flex flex-col p-5 transition-all duration-300 hover:border-primary/40 md:p-7 ${
+                plan.popular ? "border-primary/35 bg-card/85" : ""
               }`}
             >
-              {plan.popular && (
-                <div className="absolute -top-px left-0 right-0 h-px bg-gradient-to-r from-transparent via-primary to-transparent" />
-              )}
-              <div className="absolute top-3 right-3 md:top-4 md:right-4 rounded-full bg-gradient-gold px-2.5 md:px-3 py-0.5 md:py-1 text-[9px] md:text-[10px] font-bold uppercase tracking-wider text-primary-foreground">
-                {plan.tag}
+              <div className="mb-6 flex items-center justify-between gap-3">
+                <span className="font-mono text-[9px] uppercase tracking-[0.24em] text-primary/70">
+                  Program 0{i + 1}
+                </span>
+                <span className="rounded-sm border border-primary/25 bg-primary/5 px-2 py-1 font-mono text-[8px] font-semibold uppercase tracking-[0.16em] text-primary md:text-[9px]">
+                  {plan.tag}
+                </span>
               </div>
-              <plan.icon className={`mb-3 md:mb-4 h-7 w-7 md:h-9 md:w-9 ${plan.popular ? "text-primary" : "text-muted-foreground"} transition-colors group-hover:text-primary`} />
-              <h3 className="mb-0.5 text-base md:text-lg font-bold text-foreground">{plan.name}</h3>
-              <p className="mb-3 text-[11px] md:text-xs text-muted-foreground leading-snug">{plan.description}</p>
-              <div className="mb-4 md:mb-6 font-display text-3xl md:text-4xl font-bold text-gradient-gold">
-                {plan.amount}
-                <span className="ml-1 text-xs md:text-sm font-medium text-muted-foreground">min</span>
+
+              <div className="institution-icon mb-5">
+                <plan.icon className="h-5 w-5" strokeWidth={1.6} />
               </div>
-              <ul className="mb-6 md:mb-8 space-y-2.5 md:space-y-3">
-                {plan.features.map((f, j) => (
-                  <li key={j} className="flex items-center gap-2 md:gap-2.5 text-xs md:text-sm text-muted-foreground">
-                    <Check className="h-3.5 w-3.5 md:h-4 md:w-4 text-profit-green flex-shrink-0" />
-                    {f}
+
+              <h3 className="font-display text-xl text-foreground">{plan.name}</h3>
+              <p className="mt-2 min-h-[42px] text-xs leading-relaxed text-muted-foreground md:text-sm">
+                {plan.description}
+              </p>
+
+              <div className="my-6 border-y border-primary/10 py-4">
+                <div className="font-display text-3xl font-semibold text-foreground md:text-4xl">
+                  {plan.amount}
+                </div>
+                <div className="mono-label mt-1.5">Minimum allocation</div>
+              </div>
+
+              <ul className="mb-7 flex-1 space-y-2.5">
+                {plan.features.map((feature, j) => (
+                  <li key={j} className="flex items-start gap-2.5 text-xs leading-relaxed text-muted-foreground md:text-sm">
+                    <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-primary" strokeWidth={2} />
+                    {feature}
                   </li>
                 ))}
               </ul>
+
               <Link to="/deposit">
                 <Button
-                  className={`w-full font-semibold transition-all duration-300 ${
+                  className={`w-full font-semibold ${
                     plan.popular
-                      ? "bg-gradient-gold text-primary-foreground hover:opacity-90 shadow-gold"
-                      : "bg-secondary text-foreground hover:bg-secondary/80 hover:text-primary"
+                      ? "bg-primary text-primary-foreground shadow-gold hover:bg-primary/90"
+                      : "border border-primary/20 bg-transparent text-primary hover:bg-primary/5"
                   }`}
                 >
                   <Landmark className="mr-2 h-4 w-4" />
@@ -138,26 +146,31 @@ const InvestmentPlans = () => {
           initial={{ opacity: 0 }}
           whileInView={{ opacity: 1 }}
           viewport={{ once: true }}
-          className="mx-auto mt-8 md:mt-10 max-w-md text-center"
+          className="mx-auto mt-6 max-w-3xl"
         >
-          <div className="rounded-xl md:rounded-2xl border border-border/50 bg-gradient-card p-5 md:p-6">
-            <div className="mb-2 inline-flex rounded-full border border-primary/20 bg-primary/5 px-3 py-0.5 text-[9px] font-bold uppercase tracking-wider text-primary">
-              Curated
+          <div className="institution-card flex flex-col items-center gap-4 p-6 text-center md:flex-row md:gap-6 md:p-7 md:text-left">
+            <GovSeal size="md" />
+            <div className="flex-1">
+              <div className="mb-2 flex items-center justify-center gap-2 md:justify-start">
+                <span className="font-mono text-[9px] uppercase tracking-[0.24em] text-primary/70">Bespoke mandate</span>
+                <span className="h-px w-8 bg-primary/30" />
+                <span className="font-mono text-[9px] uppercase tracking-[0.24em] text-primary/70">Curated</span>
+              </div>
+              <h4 className="font-display text-xl text-foreground">
+                {settings.curated_program_name || "Government-linked Assets"}
+              </h4>
+              <p className="mt-2 text-xs leading-relaxed text-muted-foreground md:text-sm">
+                {settings.curated_program_description || "Curated, tailored exposure to government-linked assets. Talk to our team for a bespoke mandate."}
+              </p>
             </div>
-            <MessageSquare className="mx-auto mb-2 md:mb-3 h-5 w-5 md:h-6 md:w-6 text-primary" />
-            <h4 className="mb-1 text-sm md:text-base font-semibold text-foreground">
-              {settings.curated_program_name || "Government-linked Assets"}
-            </h4>
-            <p className="mb-3 md:mb-4 text-xs md:text-sm text-muted-foreground">
-              {settings.curated_program_description || "Curated, tailored exposure to government-linked assets. Talk to our team for a bespoke mandate."}
-            </p>
-            <Button variant="outline" className="border-primary/30 text-primary hover:bg-primary/10 text-sm">
+            <Button variant="outline" className="border-primary/25 text-primary hover:bg-primary/5">
+              <MessageSquare className="mr-2 h-4 w-4" />
               Contact Us
             </Button>
           </div>
         </motion.div>
 
-        <p className="mx-auto mt-6 max-w-3xl text-center text-[10px] md:text-xs text-muted-foreground/60">
+        <p className="mx-auto mt-6 max-w-3xl text-center text-[10px] leading-relaxed text-muted-foreground/60 md:text-xs">
           Government backing applies to eligible programs only and does not guarantee returns. Capital is at risk.
         </p>
       </div>

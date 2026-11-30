@@ -27,45 +27,52 @@ const steps = [
 const HowItWorks = () => {
   return (
     <section id="how-it-works" className="relative py-16 md:py-28 bg-background">
-      <div className="pointer-events-none absolute inset-0">
-        <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-primary/10 to-transparent" />
-        <div className="absolute bottom-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-primary/10 to-transparent" />
-      </div>
+      <div className="pointer-events-none absolute inset-0 bg-official-rules opacity-25" />
+      <div className="official-divider absolute top-0 left-0 right-0" />
 
       <div className="container relative z-10 mx-auto px-4">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="mx-auto mb-10 md:mb-16 max-w-2xl text-center"
+          className="mx-auto mb-10 max-w-2xl text-center md:mb-16"
         >
-          <p className="mb-2 md:mb-3 text-[10px] md:text-xs font-semibold uppercase tracking-[0.2em] text-primary">Simple Process</p>
-          <h2 className="mb-3 md:mb-4 font-display text-3xl md:text-4xl lg:text-5xl font-bold">
-            How It <span className="text-gradient-gold">Works</span>
+          <div className="mx-auto mb-4 h-px w-16 bg-primary/60" />
+          <p className="section-label">Investment Process</p>
+          <h2 className="mt-4 font-display text-3xl text-foreground md:text-4xl lg:text-5xl">
+            How It Works
           </h2>
-          <p className="text-muted-foreground text-sm md:text-lg">
-            Start investing in government-backed programs in four simple steps
+          <p className="mt-4 text-sm text-muted-foreground md:text-base">
+            A clear, four-step process from selection to reporting
           </p>
         </motion.div>
 
-        <div className="mx-auto grid max-w-5xl grid-cols-2 gap-4 md:gap-8 lg:grid-cols-4">
+        <div className="relative mx-auto grid max-w-5xl grid-cols-1 gap-4 sm:grid-cols-2 md:gap-6 lg:grid-cols-4">
+          <div className="pointer-events-none absolute left-0 right-0 top-[52px] hidden h-px bg-primary/20 lg:block" />
           {steps.map((step, i) => (
             <motion.div
               key={i}
-              initial={{ opacity: 0, y: 30 }}
+              initial={{ opacity: 0, y: 24 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ delay: i * 0.12 }}
-              className="group relative text-center"
+              transition={{ delay: i * 0.1 }}
+              className="institution-card relative p-5 md:p-6"
             >
-              <div className="mx-auto mb-3 md:mb-5 flex h-12 w-12 md:h-16 md:w-16 items-center justify-center rounded-xl md:rounded-2xl bg-gradient-gold shadow-gold transition-all duration-500 group-hover:shadow-gold-intense group-hover:scale-110">
-                <step.icon className="h-5 w-5 md:h-7 md:w-7 text-primary-foreground" />
+              <div className="flex items-center justify-between">
+                <div className="institution-icon">
+                  <step.icon className="h-5 w-5" strokeWidth={1.6} />
+                </div>
+                <span className="font-mono text-[10px] tracking-[0.2em] text-primary/60">
+                  0{i + 1}
+                </span>
               </div>
-              <div className="mb-1.5 md:mb-2 inline-flex items-center gap-1.5 rounded-full border border-primary/20 bg-primary/5 px-2 md:px-3 py-0.5 text-[9px] md:text-[10px] font-bold uppercase tracking-widest text-primary">
+              <div className="mt-6 font-mono text-[9px] uppercase tracking-[0.24em] text-primary/70">
                 Step {i + 1}
               </div>
-              <h3 className="mb-1 md:mb-2 text-sm md:text-lg font-bold text-foreground">{step.title}</h3>
-              <p className="text-xs md:text-sm leading-relaxed text-muted-foreground">{step.desc}</p>
+              <h3 className="mt-2 font-display text-lg text-foreground">{step.title}</h3>
+              <p className="mt-2 text-xs leading-relaxed text-muted-foreground md:text-sm">
+                {step.desc}
+              </p>
             </motion.div>
           ))}
         </div>

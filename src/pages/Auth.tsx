@@ -5,7 +5,8 @@ import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { useToast } from "@/hooks/use-toast";
-import { Landmark, Mail, Lock, User, Gift } from "lucide-react";
+import { Mail, Lock, User, Gift } from "lucide-react";
+import GovSeal from "@/components/GovSeal";
 
 const Auth = () => {
   const [isLogin, setIsLogin] = useState(true);
@@ -37,7 +38,6 @@ const Auth = () => {
         toast({ title: "Welcome back!" });
         navigate("/dashboard");
       } else {
-        // Look up referrer user_id if referral code provided
         let referrerId: string | null = null;
         if (referralCode.trim()) {
           const { data: referrer } = await supabase
@@ -58,7 +58,6 @@ const Auth = () => {
         });
         if (error) throw error;
 
-        // Update referred_by if we found a referrer
         if (referrerId && signUpData.user) {
           await supabase
             .from("profiles")
@@ -76,35 +75,37 @@ const Auth = () => {
   };
 
   return (
-    <div className="flex min-h-[100dvh] items-center justify-center bg-gradient-hero px-4 py-8">
-      {/* Luxury ambient elements */}
-      <div className="pointer-events-none absolute inset-0 overflow-hidden">
-        <div className="absolute -top-40 -right-40 h-[500px] w-[500px] rounded-full bg-primary/3 blur-[150px]" />
-        <div className="absolute -bottom-40 -left-40 h-[400px] w-[400px] rounded-full bg-primary/5 blur-[120px]" />
-      </div>
+    <div className="relative flex min-h-[100dvh] items-center justify-center overflow-hidden bg-gradient-hero px-4 py-8">
+      <div className="pointer-events-none absolute inset-0 bg-official-grid opacity-50" />
+      <div className="pointer-events-none absolute inset-0 bg-official-rules opacity-20" />
 
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         className="relative z-10 w-full max-w-md"
       >
-        <Link to="/" className="mb-8 flex items-center justify-center gap-3">
-          <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-gradient-gold shadow-gold">
-            <Landmark className="h-6 w-6 text-primary-foreground" />
-          </div>
-          <span className="text-2xl font-bold tracking-tight">
-            <span className="text-gradient-gold">Finova</span>
-            <span className="text-foreground">AI</span>
+        <Link to="/" className="mb-8 flex flex-col items-center gap-3 text-center">
+          <GovSeal size="md" />
+          <span className="flex flex-col leading-none">
+            <span className="font-mono text-[8px] uppercase tracking-[0.26em] text-primary/70">
+              Investor Access Portal
+            </span>
+            <span className="mt-1.5 font-display text-2xl font-semibold">
+              Finova<span className="text-primary">AI</span>
+            </span>
           </span>
         </Link>
 
-        <div className="rounded-2xl border border-border/50 bg-card/80 p-5 md:p-8 shadow-card backdrop-blur-xl">
-          <h2 className="mb-1 text-center text-2xl font-bold text-foreground">
-            {isLogin ? "Welcome Back" : "Create Your Account"}
-          </h2>
-          <p className="mb-6 text-center text-sm text-muted-foreground">
-            {isLogin ? "Sign in to your investment portfolio" : "Invest in government-backed programs"}
-          </p>
+        <div className="institution-card p-5 md:p-8">
+          <div className="mb-6 border-b border-primary/15 pb-5 text-center">
+            <p className="section-label">{isLogin ? "Secure Sign In" : "Account Registration"}</p>
+            <h2 className="mt-3 font-display text-2xl text-foreground md:text-3xl">
+              {isLogin ? "Welcome Back" : "Create Your Account"}
+            </h2>
+            <p className="mt-2 text-sm text-muted-foreground">
+              {isLogin ? "Sign in to your investment portfolio" : "Invest in government-backed programs"}
+            </p>
+          </div>
 
           <form onSubmit={handleSubmit} className="space-y-4">
             {!isLogin && (
@@ -114,7 +115,7 @@ const Auth = () => {
                   placeholder="Full Name"
                   value={fullName}
                   onChange={(e) => setFullName(e.target.value)}
-                  className="pl-10 bg-secondary/50 border-border/50 text-foreground placeholder:text-muted-foreground"
+                  className="border-primary/15 bg-background/60 pl-10 text-foreground placeholder:text-muted-foreground"
                   required
                 />
               </div>
@@ -126,7 +127,7 @@ const Auth = () => {
                 placeholder="Email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                className="pl-10 bg-secondary/50 border-border/50 text-foreground placeholder:text-muted-foreground"
+                className="border-primary/15 bg-background/60 pl-10 text-foreground placeholder:text-muted-foreground"
                 required
               />
             </div>
@@ -137,7 +138,7 @@ const Auth = () => {
                 placeholder="Password"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
-                className="pl-10 bg-secondary/50 border-border/50 text-foreground placeholder:text-muted-foreground"
+                className="border-primary/15 bg-background/60 pl-10 text-foreground placeholder:text-muted-foreground"
                 required
                 minLength={6}
               />
@@ -149,14 +150,14 @@ const Auth = () => {
                   placeholder="Referral Code (optional)"
                   value={referralCode}
                   onChange={(e) => setReferralCode(e.target.value)}
-                  className="pl-10 bg-secondary/50 border-border/50 text-foreground placeholder:text-muted-foreground"
+                  className="border-primary/15 bg-background/60 pl-10 text-foreground placeholder:text-muted-foreground"
                 />
               </div>
             )}
             <Button
               type="submit"
               disabled={loading}
-              className="w-full bg-gradient-gold text-primary-foreground font-bold hover:opacity-90 shadow-gold text-base py-5"
+              className="w-full bg-primary font-semibold text-primary-foreground shadow-gold hover:bg-primary/90"
             >
               {loading ? "Loading..." : isLogin ? "Sign In" : "Create Account"}
             </Button>
@@ -173,7 +174,7 @@ const Auth = () => {
           </p>
         </div>
 
-        <p className="mt-4 text-center text-xs text-muted-foreground/60">
+        <p className="mt-4 text-center text-[10px] leading-relaxed text-muted-foreground/60 md:text-xs">
           Government-backed programs · AI-assisted monitoring · Enterprise-grade encryption
         </p>
       </motion.div>

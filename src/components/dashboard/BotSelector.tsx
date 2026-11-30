@@ -38,7 +38,7 @@ const BotSelector = ({ onStartBot, disabled }: BotSelectorProps) => {
   };
 
   return (
-    <div className="rounded-xl border border-border/50 bg-gradient-card shadow-card overflow-hidden">
+    <div className="institution-card overflow-hidden">
       <button
         onClick={() => setExpanded(!expanded)}
         className="w-full flex items-center justify-between p-3 md:p-4 hover:bg-secondary/20 transition-colors"
@@ -127,7 +127,7 @@ const BotSelector = ({ onStartBot, disabled }: BotSelectorProps) => {
           <Button
             onClick={handleStart}
             disabled={disabled}
-            className="w-full bg-gradient-gold text-primary-foreground font-bold hover:opacity-90 shadow-gold transition-all text-xs h-9 disabled:opacity-50"
+            className="h-9 w-full bg-primary text-xs font-semibold text-primary-foreground shadow-gold transition-colors hover:bg-primary/90 disabled:opacity-50"
           >
             <Play className="mr-1.5 h-3.5 w-3.5" />
             {disabled ? "Deposit Required" : `Start ${getBotLabel(selectedBot)}`}
