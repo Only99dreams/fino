@@ -5,7 +5,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { useToast } from "@/hooks/use-toast";
-import { TrendingUp, Mail, Lock, User, Gift } from "lucide-react";
+import { Landmark, Mail, Lock, User, Gift } from "lucide-react";
 
 const Auth = () => {
   const [isLogin, setIsLogin] = useState(true);
@@ -90,7 +90,7 @@ const Auth = () => {
       >
         <Link to="/" className="mb-8 flex items-center justify-center gap-3">
           <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-gradient-gold shadow-gold">
-            <TrendingUp className="h-6 w-6 text-primary-foreground" />
+            <Landmark className="h-6 w-6 text-primary-foreground" />
           </div>
           <span className="text-2xl font-bold tracking-tight">
             <span className="text-gradient-gold">Finova</span>
@@ -100,10 +100,10 @@ const Auth = () => {
 
         <div className="rounded-2xl border border-border/50 bg-card/80 p-5 md:p-8 shadow-card backdrop-blur-xl">
           <h2 className="mb-1 text-center text-2xl font-bold text-foreground">
-            {isLogin ? "Welcome Back" : "Join the Elite"}
+            {isLogin ? "Welcome Back" : "Create Your Account"}
           </h2>
           <p className="mb-6 text-center text-sm text-muted-foreground">
-            {isLogin ? "Sign in to your portfolio" : "Create your investment account"}
+            {isLogin ? "Sign in to your investment portfolio" : "Invest in government-backed programs"}
           </p>
 
           <form onSubmit={handleSubmit} className="space-y-4">
@@ -174,7 +174,7 @@ const Auth = () => {
         </div>
 
         <p className="mt-4 text-center text-xs text-muted-foreground/60">
-          Protected by enterprise-grade encryption
+          Government-backed programs · AI-assisted monitoring · Enterprise-grade encryption
         </p>
       </motion.div>
     </div>

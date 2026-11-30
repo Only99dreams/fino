@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { Grid3X3, TrendingDown, Zap, Square, Activity } from "lucide-react";
+import { Landmark, Building2, ShieldCheck, Square, Activity } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { BotConfig, getBotLabel } from "@/lib/tradeSimulator";
 
@@ -10,10 +10,10 @@ interface ActiveBotsProps {
   selectedBotId: string | null;
 }
 
-const BOT_ICONS = {
-  grid: Grid3X3,
-  dca: TrendingDown,
-  scalping: Zap,
+const PROGRAM_ICONS = {
+  grid: Landmark,
+  dca: Building2,
+  scalping: ShieldCheck,
 };
 
 const ActiveBots = ({ bots, onStopBot, onSelectBot, selectedBotId }: ActiveBotsProps) => {
@@ -24,12 +24,12 @@ const ActiveBots = ({ bots, onStopBot, onSelectBot, selectedBotId }: ActiveBotsP
       <div className="rounded-xl border border-border/50 bg-gradient-card p-4 shadow-card">
         <div className="flex items-center gap-2 mb-3">
           <Activity className="h-4 w-4 text-muted-foreground" />
-          <span className="text-sm font-bold text-foreground">Active Bots</span>
+          <span className="text-sm font-bold text-foreground">Active Allocations</span>
         </div>
         <div className="text-center py-6">
           <Activity className="mx-auto h-8 w-8 text-muted-foreground/30 mb-2" />
-          <p className="text-xs text-muted-foreground">No bots running</p>
-          <p className="text-[10px] text-muted-foreground/60 mt-1">Launch a bot to start trading</p>
+          <p className="text-xs text-muted-foreground">No active allocations</p>
+          <p className="text-[10px] text-muted-foreground/60 mt-1">Add an allocation to get started</p>
         </div>
       </div>
     );
@@ -39,14 +39,14 @@ const ActiveBots = ({ bots, onStopBot, onSelectBot, selectedBotId }: ActiveBotsP
     <div className="rounded-xl border border-border/50 bg-gradient-card shadow-card overflow-hidden">
       <div className="flex items-center gap-2 p-3 md:p-4 border-b border-border/30">
         <Activity className="h-4 w-4 text-profit-green" />
-        <span className="text-sm font-bold text-foreground">Active Bots</span>
+        <span className="text-sm font-bold text-foreground">Active Allocations</span>
         <span className="ml-auto text-[10px] bg-profit-green/10 text-profit-green px-2 py-0.5 rounded-full font-bold">
-          {runningBots.length} Running
+          {runningBots.length} Active
         </span>
       </div>
       <div className="divide-y divide-border/20 max-h-[300px] overflow-y-auto">
         {runningBots.map((bot) => {
-          const Icon = BOT_ICONS[bot.type];
+          const Icon = PROGRAM_ICONS[bot.type];
           const isSelected = selectedBotId === bot.id;
           return (
             <motion.button
@@ -67,14 +67,14 @@ const ActiveBots = ({ bots, onStopBot, onSelectBot, selectedBotId }: ActiveBotsP
                 </span>
               </div>
               <div className="flex items-center justify-between">
-                <span className="text-[10px] font-mono text-muted-foreground">{bot.pair.symbol}</span>
+                <span className="text-[10px] font-mono text-muted-foreground">{bot.pair.symbol} reference</span>
                 <span className={`text-xs font-bold font-mono ${bot.totalPnl >= 0 ? "text-profit-green" : "text-loss-red"}`}>
                   {bot.totalPnl >= 0 ? "+" : ""}${bot.totalPnl.toFixed(2)}
                 </span>
               </div>
               <div className="flex items-center justify-between mt-1">
                 <span className="text-[10px] text-muted-foreground">${bot.investment.toLocaleString()} allocated</span>
-                <span className="text-[10px] text-muted-foreground">{bot.tradesCount} trades</span>
+                <span className="text-[10px] text-muted-foreground">{bot.tradesCount} updates</span>
               </div>
               <Button
                 variant="ghost"
@@ -85,7 +85,7 @@ const ActiveBots = ({ bots, onStopBot, onSelectBot, selectedBotId }: ActiveBotsP
                 }}
                 className="mt-2 h-6 w-full text-[10px] text-loss-red hover:text-loss-red hover:bg-loss-red/10 border border-loss-red/20"
               >
-                <Square className="mr-1 h-2.5 w-2.5" /> Stop Bot
+                <Square className="mr-1 h-2.5 w-2.5" /> Pause Allocation
               </Button>
             </motion.button>
           );

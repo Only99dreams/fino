@@ -1,4 +1,4 @@
-import { TrendingUp, Mail, MessageSquare, Shield, Globe, ArrowRight, Users } from "lucide-react";
+import { Landmark, Mail, MessageSquare, Shield, Globe, ArrowRight, Users } from "lucide-react";
 import { Link } from "react-router-dom";
 
 const Footer = () => (
@@ -13,7 +13,7 @@ const Footer = () => (
         <div className="col-span-2 lg:col-span-1">
           <Link to="/" className="mb-4 md:mb-5 flex items-center gap-2">
             <div className="flex h-9 w-9 md:h-10 md:w-10 items-center justify-center rounded-xl bg-gradient-gold shadow-gold">
-              <TrendingUp className="h-4 w-4 md:h-5 md:w-5 text-primary-foreground" />
+              <Landmark className="h-4 w-4 md:h-5 md:w-5 text-primary-foreground" />
             </div>
             <span className="text-lg md:text-xl font-bold tracking-tight">
               <span className="text-gradient-gold">Finova</span>
@@ -21,7 +21,7 @@ const Footer = () => (
             </span>
           </Link>
           <p className="mb-4 md:mb-5 text-xs md:text-sm leading-relaxed text-muted-foreground">
-            Institutional-grade AI trading platform leveraging Claude & ChatGPT to trade Gold, Oil, and premium Tech stocks around the clock.
+            Government-backed investment programs with AI-assisted portfolio monitoring, transparent reporting, and disciplined oversight.
           </p>
           <div className="flex items-center gap-2 text-xs md:text-sm text-primary">
             <Shield className="h-3.5 w-3.5 md:h-4 md:w-4" />
@@ -49,15 +49,15 @@ const Footer = () => (
           </ul>
         </div>
 
-        {/* Markets */}
+        {/* Programs */}
         <div>
-          <h4 className="mb-3 md:mb-5 text-[10px] md:text-xs font-bold uppercase tracking-[0.2em] text-primary">Markets We Trade</h4>
+          <h4 className="mb-3 md:mb-5 text-[10px] md:text-xs font-bold uppercase tracking-[0.2em] text-primary">Programs We Offer</h4>
           <ul className="space-y-2 md:space-y-3">
             {[
-              { label: "Gold (XAU/USD)", desc: "Commodities" },
-              { label: "Crude Oil (WTI)", desc: "Energy" },
-              { label: "AAPL, NVDA, MSFT", desc: "Tech Stocks" },
-              { label: "GOOGL, TSLA", desc: "Growth Stocks" },
+              { label: "Treasury Instruments", desc: "Short duration" },
+              { label: "Public Infrastructure", desc: "Long term" },
+              { label: "Sovereign Allocations", desc: "Diversified" },
+              { label: "Government-linked Assets", desc: "Curated" },
             ].map((item, i) => (
               <li key={i} className="text-xs md:text-sm">
                 <span className="font-medium text-foreground">{item.label}</span>
@@ -81,7 +81,7 @@ const Footer = () => (
             </li>
             <li className="flex items-start gap-2 text-xs md:text-sm text-muted-foreground">
               <Globe className="mt-0.5 h-3.5 w-3.5 md:h-4 md:w-4 flex-shrink-0 text-primary" />
-              <span>Worldwide access, 24/7 trading</span>
+              <span>Worldwide access, 24/7 monitoring</span>
             </li>
             <li className="flex items-start gap-2 text-xs md:text-sm text-muted-foreground">
               <Users className="mt-0.5 h-3.5 w-3.5 md:h-4 md:w-4 flex-shrink-0 text-primary" />
@@ -89,8 +89,8 @@ const Footer = () => (
             </li>
           </ul>
           <div className="mt-4 md:mt-5 rounded-lg md:rounded-xl border border-primary/15 bg-primary/5 p-3 md:p-4">
-            <p className="text-[10px] md:text-xs font-semibold text-primary tracking-wide">Profit Split</p>
-            <p className="mt-1 text-[10px] md:text-xs text-muted-foreground">You keep <span className="font-bold text-profit-green">70%</span> of all profits. Platform retains 30%.</p>
+            <p className="text-[10px] md:text-xs font-semibold text-primary tracking-wide">Your Share</p>
+            <p className="mt-1 text-[10px] md:text-xs text-muted-foreground">You keep <span className="font-bold text-profit-green">70%</span> of program returns. Platform fees are 30%.</p>
           </div>
         </div>
       </div>
@@ -101,7 +101,7 @@ const Footer = () => (
           © 2022 FinovaAI. All rights reserved.
         </p>
         <p className="text-[10px] md:text-xs text-muted-foreground/70 text-center md:text-right max-w-md">
-          <span className="font-medium text-foreground/50">Disclaimer:</span> Trading involves risk. Past performance does not guarantee future results. Invest responsibly.
+          <span className="font-medium text-foreground/50">Disclaimer:</span> Government backing applies to eligible programs only and does not guarantee returns. Investing involves risk. Past performance does not guarantee future results.
         </p>
       </div>
     </div>

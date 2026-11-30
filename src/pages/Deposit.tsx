@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
-import { Copy, Upload, CheckCircle, AlertCircle } from "lucide-react";
+import { Copy, Upload, CheckCircle, AlertCircle, Landmark } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { useNavigate } from "react-router-dom";
@@ -15,9 +15,9 @@ const Deposit = () => {
   const { settings: platformSettings, loading: settingsLoading } = usePlatformSettings();
   const walletAddress = platformSettings.wallet_address || "TXrZ9B8k7v2Lx5j3m9N6pQ1wR4tY7uI0oP";
   const plans = [
-    { label: platformSettings.plan_1_name || "Starter", amount: Number(platformSettings.plan_1_amount || 1000) },
-    { label: platformSettings.plan_2_name || "Growth", amount: Number(platformSettings.plan_2_amount || 2500) },
-    { label: platformSettings.plan_3_name || "Premium", amount: Number(platformSettings.plan_3_amount || 5000) },
+    { label: platformSettings.plan_1_name || "Treasury Instruments", amount: Number(platformSettings.plan_1_amount || 5000) },
+    { label: platformSettings.plan_2_name || "Public Infrastructure", amount: Number(platformSettings.plan_2_amount || 10000) },
+    { label: platformSettings.plan_3_name || "Sovereign Allocations", amount: Number(platformSettings.plan_3_amount || 30000) },
   ];
 
   const [selectedPlan, setSelectedPlan] = useState(1);
@@ -79,18 +79,23 @@ const Deposit = () => {
     }
   };
 
-  if (loading) return <div className="flex min-h-screen items-center justify-center bg-background text-foreground">Loading...</div>;
+  if (loading || settingsLoading) return <div className="flex min-h-screen items-center justify-center bg-background text-foreground">Loading...</div>;
 
   return (
     <div className="min-h-screen bg-background">
       <Navbar />
       <main className="container mx-auto max-w-2xl px-4 pt-24 md:pt-28 pb-12">
         <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}>
-          <h1 className="mb-2 text-2xl md:text-3xl font-bold text-foreground">Deposit Funds</h1>
-          <p className="mb-6 md:mb-8 text-sm md:text-base text-muted-foreground">Send USDT (TRC20) and upload proof of payment</p>
+          <div className="mb-2 flex items-center gap-2">
+            <Landmark className="h-5 w-5 text-primary" />
+            <h1 className="text-2xl md:text-3xl font-bold text-foreground">Fund Your Investment</h1>
+          </div>
+          <p className="mb-6 md:mb-8 text-sm md:text-base text-muted-foreground">
+            Choose a government-backed program, send USDT (TRC20), and upload proof of payment
+          </p>
 
           <div className="mb-8">
-            <label className="mb-3 block text-sm font-medium text-foreground">Select Investment Plan</label>
+            <label className="mb-3 block text-sm font-medium text-foreground">Select Investment Program</label>
             <div className="grid grid-cols-2 gap-2 sm:gap-3 sm:grid-cols-4">
               {plans.map((plan, i) => (
                 <button key={i} onClick={() => { setSelectedPlan(i); setIsCustom(false); }}
@@ -107,13 +112,13 @@ const Deposit = () => {
                 className={`rounded-xl border p-3 md:p-4 text-center transition-all ${
                   isCustom ? "border-primary bg-primary/10 shadow-gold" : "border-border bg-card hover:border-primary/30"
                 }`}>
-                <div className="text-[10px] md:text-xs font-medium text-muted-foreground">Custom</div>
-                <div className={`text-xl md:text-2xl font-bold ${isCustom ? "text-primary" : "text-foreground"}`}>$?</div>
+                <div className="text-[10px] md:text-xs font-medium text-muted-foreground leading-tight">Government-linked Assets</div>
+                <div className={`text-xs md:text-sm font-bold ${isCustom ? "text-primary" : "text-foreground"}`}>Curated</div>
               </button>
             </div>
             {isCustom && (
               <div className="mt-3">
-                <label className="mb-1 block text-xs font-medium text-muted-foreground">Enter custom amount (USD)</label>
+                <label className="mb-1 block text-xs font-medium text-muted-foreground">Curated allocation amount (USD)</label>
                 <Input type="number" min={1} placeholder="e.g. 750" value={customAmount} onChange={(e) => setCustomAmount(e.target.value)}
                   className="font-mono text-lg bg-background border-border" />
               </div>
@@ -134,6 +139,9 @@ const Deposit = () => {
                 <Copy className="h-4 w-4 text-primary" />
               </button>
             </div>
+            <p className="mt-3 text-[10px] md:text-xs text-muted-foreground/70">
+              Allocations are activated after verification. Government backing applies to eligible programs only.
+            </p>
           </div>
 
           {!submitted ? (
@@ -156,7 +164,7 @@ const Deposit = () => {
               className="rounded-xl border border-profit-green/30 bg-profit-green/5 p-8 text-center">
               <CheckCircle className="mx-auto mb-4 h-12 w-12 text-profit-green" />
               <h3 className="mb-2 text-xl font-bold text-foreground">Payment Proof Submitted!</h3>
-              <p className="text-sm text-muted-foreground">Our admin will verify your payment and activate your investment within 24 hours.</p>
+              <p className="text-sm text-muted-foreground">Our team will verify your payment and activate your allocation within 24 hours.</p>
             </motion.div>
           )}
         </motion.div>

@@ -5,33 +5,33 @@ const testimonials = [
   {
     name: "James K.",
     location: "New York, USA",
-    plan: "Premium ($5,000)",
-    quote: "I was skeptical at first, but after my first month I saw an 87% return. The AI trades while I sleep and the dashboard makes it easy to track everything.",
-    profit: "+$4,350",
+    plan: "Treasury Instruments · $5,000",
+    quote: "The short duration treasury program gave me confidence. Distributions are predictable and the dashboard shows exactly where my capital is allocated.",
+    growth: "+$1,240",
     stars: 5,
   },
   {
     name: "Stephen O.",
     location: "Edinburgh, UK",
-    plan: "Growth ($2,500)",
-    quote: "The referral program is incredible. I've brought in 5 friends and we're all earning together. Withdrawals are processed fast via USDT.",
-    profit: "+$1,980",
+    plan: "Public Infrastructure · $10,000",
+    quote: "The long term infrastructure allocation is easy to follow. Reporting is clear and withdrawals have been straightforward.",
+    growth: "+$2,460",
     stars: 5,
   },
   {
     name: "Chen W.",
     location: "Singapore",
-    plan: "Starter ($1,000)",
-    quote: "Started small to test it out. Seeing my portfolio grow daily with Gold and Tech trades gave me confidence. Already upgraded to Growth plan.",
-    profit: "+$820",
+    plan: "Sovereign Allocations · $30,000",
+    quote: "The diversified sovereign allocation gave me broader exposure than I expected, with a transparent structure I can actually understand.",
+    growth: "+$6,320",
     stars: 5,
   },
   {
     name: "Sofia M.",
     location: "Madrid, Spain",
-    plan: "Premium ($5,000)",
-    quote: "The dual AI system is impressive. Claude and ChatGPT cross-checking trades gives me peace of mind. Best investment decision I've made.",
-    profit: "+$4,100",
+    plan: "Government-linked Assets · Curated",
+    quote: "We asked for a curated government-linked mandate. The team structured it around our requirements and the monitoring has been excellent.",
+    growth: "+$4,180",
     stars: 5,
   },
 ];
@@ -50,12 +50,12 @@ const Testimonials = () => {
           viewport={{ once: true }}
           className="mx-auto mb-10 md:mb-16 max-w-2xl text-center"
         >
-          <p className="mb-2 md:mb-3 text-[10px] md:text-xs font-semibold uppercase tracking-[0.2em] text-primary">Proven Results</p>
+          <p className="mb-2 md:mb-3 text-[10px] md:text-xs font-semibold uppercase tracking-[0.2em] text-primary">Investor Perspectives</p>
           <h2 className="mb-3 md:mb-4 font-display text-3xl md:text-4xl lg:text-5xl font-bold text-foreground">
             Investor <span className="text-gradient-gold">Success Stories</span>
           </h2>
           <p className="text-sm md:text-lg text-muted-foreground px-2">
-            Real results from sophisticated investors using our AI trading platform
+            Perspectives from investors using our government-backed programs
           </p>
         </motion.div>
 
@@ -78,18 +78,23 @@ const Testimonials = () => {
               <p className="mb-4 md:mb-6 text-xs md:text-sm leading-relaxed text-muted-foreground italic">
                 "{t.quote}"
               </p>
-              <div className="flex items-center justify-between">
-                <div>
+              <div className="flex items-center justify-between gap-3">
+                <div className="min-w-0">
                   <div className="text-xs md:text-sm font-bold text-foreground">{t.name}</div>
                   <div className="text-[10px] md:text-xs text-muted-foreground">{t.location} · {t.plan}</div>
                 </div>
-                <div className="rounded-lg border border-profit-green/20 bg-profit-green/5 px-2.5 md:px-3 py-1 md:py-1.5">
-                  <span className="font-mono text-xs md:text-sm font-bold text-profit-green">{t.profit}</span>
+                <div className="flex-shrink-0 rounded-lg border border-profit-green/20 bg-profit-green/5 px-2.5 md:px-3 py-1 md:py-1.5 text-center">
+                  <div className="font-mono text-xs md:text-sm font-bold text-profit-green">{t.growth}</div>
+                  <div className="text-[8px] md:text-[9px] uppercase tracking-wider text-muted-foreground">Portfolio growth</div>
                 </div>
               </div>
             </motion.div>
           ))}
         </div>
+
+        <p className="mt-6 text-center text-[10px] md:text-xs text-muted-foreground/60">
+          Illustrative investor examples. Individual results vary; government backing does not guarantee returns.
+        </p>
       </div>
     </section>
   );

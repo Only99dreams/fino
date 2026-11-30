@@ -2,7 +2,7 @@ import { useEffect, useState, useCallback, useRef } from "react";
 import { motion } from "framer-motion";
 import { useNavigate } from "react-router-dom";
 import {
-  CandlestickChart, ArrowDownToLine, Wallet, Gift, Users, Copy, DollarSign,
+  CandlestickChart, ArrowDownToLine, Wallet, Gift, Users, Copy, DollarSign, Landmark,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -24,6 +24,7 @@ import {
   TRADING_PAIRS,
   generateSimulatedTrade,
   generateInitialTrades,
+  getBotLabel,
 } from "@/lib/tradeSimulator";
 
 const Dashboard = () => {
@@ -44,14 +45,14 @@ const Dashboard = () => {
   const [withdrawWallet, setWithdrawWallet] = useState("");
   const [submitting, setSubmitting] = useState(false);
 
-  // Bot trading
+  // AI-assisted allocation simulation
   const [bots, setBots] = useState<BotConfig[]>([]);
   const [trades, setTrades] = useState<SimulatedTrade[]>([]);
   const [selectedBotId, setSelectedBotId] = useState<string | null>(null);
   const [tradeFilter, setTradeFilter] = useState<"all" | "open" | "closed">("all");
   const [activeTab, setActiveTab] = useState<"trades" | "withdraw" | "deposits" | "referral">("trades");
 
-  // Chart symbol follows selected bot
+  // Chart symbol follows the selected allocation's reference market
   const activePair = bots.find((b) => b.id === selectedBotId)?.pair || TRADING_PAIRS[0];
 
   const intervalRef = useRef<ReturnType<typeof setInterval> | null>(null);
@@ -148,12 +149,12 @@ const Dashboard = () => {
       )
     );
 
-    toast({ title: `${type.toUpperCase()} bot started on ${pair.symbol}` });
+    toast({ title: `${type.toUpperCase()} allocation started on ${pair.symbol}` });
   }, [toast]);
 
   const handleStopBot = useCallback((botId: string) => {
     setBots((prev) => prev.map((b) => (b.id === botId ? { ...b, status: "stopped" } : b)));
-    toast({ title: "Bot stopped" });
+    toast({ title: "Allocation paused" });
   }, [toast]);
 
   const handleWithdraw = async () => {
@@ -214,8 +215,9 @@ const Dashboard = () => {
         {/* Header */}
         <div className="flex items-center justify-between mb-3 mt-1">
           <div className="min-w-0 flex-1">
-            <h1 className="text-base md:text-xl font-bold text-foreground truncate">
-              Trading Terminal
+            <h1 className="text-base md:text-xl font-bold text-foreground truncate flex items-center gap-1.5">
+              <Landmark className="h-4 w-4 text-primary flex-shrink-0" />
+              Investment Portfolio
               {profile?.full_name && <span className="hidden sm:inline text-muted-foreground font-normal text-sm ml-2">· {profile.full_name}</span>}
             </h1>
           </div>
@@ -252,17 +254,17 @@ const Dashboard = () => {
               <div className="flex items-center gap-2 px-3 py-2 border-b border-border/30">
                 <CandlestickChart className="h-4 w-4 text-primary" />
                 <span className="text-xs font-bold text-foreground">{activePair.symbol}</span>
-                <span className="text-[10px] text-muted-foreground">· {activePair.label}</span>
+                <span className="text-[10px] text-muted-foreground">· {activePair.label} reference</span>
                 <span className="ml-auto flex items-center gap-1 text-[10px] text-profit-green">
                   <span className="h-1.5 w-1.5 rounded-full bg-profit-green animate-pulse" />
-                  Live
+                  Market data
                 </span>
               </div>
               <TradingViewWidget symbol={activePair.tvSymbol} theme="dark" height={320} />
             </div>
           </div>
 
-          {/* Bot controls (below chart on mobile, left sidebar on desktop) */}
+          {/* Allocation controls (below chart on mobile, left sidebar on desktop) */}
           <div className="lg:col-span-1 space-y-3 order-2 lg:order-1">
             <BotSelector onStartBot={handleStartBot} disabled={totalInvested <= 0} />
             <ActiveBots
@@ -273,7 +275,7 @@ const Dashboard = () => {
             />
           </div>
 
-          {/* Live trades (below bot controls on mobile) */}
+          {/* Activity feed (below allocation controls on mobile) */}
           <div className="lg:col-span-1 order-3">
             <div className="h-[360px] md:h-[540px]">
               <LiveTrades trades={trades} filter={tradeFilter} onFilterChange={setTradeFilter} />
@@ -294,12 +296,12 @@ const Dashboard = () => {
                     : "text-muted-foreground hover:text-foreground hover:bg-secondary/30"
                 }`}
               >
-                {tab === "trades" ? "Positions" : tab === "withdraw" ? "Withdraw" : tab === "deposits" ? "Deposits" : "Referrals"}
+                {tab === "trades" ? "Activity" : tab === "withdraw" ? "Withdraw Returns" : tab === "deposits" ? "Deposits" : "Referrals"}
               </button>
             ))}
           </div>
 
-          {/* Positions tab */}
+          {/* Activity tab */}
           {activeTab === "trades" && (
             <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }}
               className="rounded-xl border border-border/50 bg-gradient-card shadow-card overflow-hidden">
@@ -307,12 +309,12 @@ const Dashboard = () => {
                 <table className="w-full text-xs">
                   <thead>
                     <tr className="border-b border-border/40 text-[10px] text-muted-foreground text-left">
-                      <th className="px-3 py-2 font-medium">Pair</th>
-                      <th className="px-3 py-2 font-medium">Side</th>
-                      <th className="px-3 py-2 font-medium">Bot</th>
+                      <th className="px-3 py-2 font-medium">Market</th>
+                      <th className="px-3 py-2 font-medium">Signal</th>
+                      <th className="px-3 py-2 font-medium">Program</th>
                       <th className="px-3 py-2 font-medium">Entry</th>
                       <th className="px-3 py-2 font-medium">Exit</th>
-                      <th className="px-3 py-2 font-medium">P&L</th>
+                      <th className="px-3 py-2 font-medium">Return</th>
                       <th className="px-3 py-2 font-medium">Status</th>
                       <th className="px-3 py-2 font-medium">Time</th>
                     </tr>
@@ -322,7 +324,7 @@ const Dashboard = () => {
                       <tr key={t.id} className="border-t border-border/20 hover:bg-secondary/15 transition-colors">
                         <td className="px-3 py-2 font-semibold text-foreground">{t.pair}</td>
                         <td className={`px-3 py-2 font-bold ${t.side === "BUY" ? "text-profit-green" : "text-loss-red"}`}>{t.side}</td>
-                        <td className="px-3 py-2 text-muted-foreground">{t.botType.toUpperCase()}</td>
+                        <td className="px-3 py-2 text-muted-foreground">{getBotLabel(t.botType)}</td>
                         <td className="px-3 py-2 font-mono text-muted-foreground">{t.entryPrice.toFixed(t.entryPrice < 10 ? 4 : 2)}</td>
                         <td className="px-3 py-2 font-mono text-muted-foreground">{t.exitPrice?.toFixed(t.exitPrice < 10 ? 4 : 2) || "—"}</td>
                         <td className={`px-3 py-2 font-mono font-bold ${
@@ -343,7 +345,7 @@ const Dashboard = () => {
                   </tbody>
                 </table>
                 {trades.length === 0 && (
-                  <div className="text-center py-8 text-muted-foreground text-xs">Launch a bot to see live trades</div>
+                  <div className="text-center py-8 text-muted-foreground text-xs">Add an allocation to see monitored activity</div>
                 )}
               </div>
             </motion.div>
@@ -355,7 +357,7 @@ const Dashboard = () => {
               className="rounded-xl border border-border/50 bg-gradient-card p-4 shadow-card">
               <div className="flex items-center justify-between mb-3">
                 <div>
-                  <h2 className="text-sm font-bold text-foreground">Withdraw Profits</h2>
+                  <h2 className="text-sm font-bold text-foreground">Withdraw Returns</h2>
                   <p className="text-[10px] text-muted-foreground mt-0.5">
                     USDT TRC20 • Available: <span className="font-bold text-profit-green">${availableProfit.toFixed(2)}</span>
                   </p>
@@ -370,7 +372,7 @@ const Dashboard = () => {
               {availableProfit <= 0 && !showWithdrawForm && (
                 <div className="rounded-xl border border-border/30 bg-secondary/20 p-4 text-center">
                   <Wallet className="mx-auto mb-2 h-8 w-8 text-muted-foreground/50" />
-                  <p className="text-xs text-muted-foreground">No profits available for withdrawal yet.</p>
+                  <p className="text-xs text-muted-foreground">No returns available for withdrawal yet.</p>
                 </div>
               )}
 

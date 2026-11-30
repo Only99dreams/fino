@@ -25,10 +25,10 @@ const PortfolioStats = ({
   const stats = [
     { label: "Invested", value: `$${totalInvested.toLocaleString()}`, icon: DollarSign, color: "text-foreground" },
     { label: "Portfolio", value: `$${currentValue.toLocaleString()}`, icon: BarChart3, color: "text-primary" },
-    { label: "Total P&L", value: `${totalProfit >= 0 ? "+" : ""}$${totalProfit.toFixed(0)}`, icon: TrendingUp, color: totalProfit >= 0 ? "text-profit-green" : "text-loss-red" },
+    { label: "Total Return", value: `${totalProfit >= 0 ? "+" : ""}$${totalProfit.toFixed(0)}`, icon: TrendingUp, color: totalProfit >= 0 ? "text-profit-green" : "text-loss-red" },
     { label: "Your Share", value: `$${userProfit.toFixed(0)}`, icon: DollarSign, color: "text-profit-green" },
-    { label: "Active Bots", value: `${activeBots}`, icon: Activity, color: "text-primary" },
-    { label: "Trades", value: `${totalTrades}`, icon: BarChart3, color: "text-muted-foreground" },
+    { label: "Allocations", value: `${activeBots}`, icon: Activity, color: "text-primary" },
+    { label: "Updates", value: `${totalTrades}`, icon: BarChart3, color: "text-muted-foreground" },
     { label: "Referrals", value: `$${referralBonus.toFixed(0)}`, icon: Gift, color: "text-primary" },
     { label: "Available", value: `$${availableProfit.toFixed(0)}`, icon: ArrowDownToLine, color: "text-profit-green" },
   ];

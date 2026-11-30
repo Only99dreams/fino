@@ -234,6 +234,7 @@ const Admin = () => {
   const hasSettingsChanges = Object.entries(settingsDraft).some(([k, v]) => v !== settings[k]);
 
   const totalInvested = deposits.filter(d => d.status === "approved").reduce((s, d) => s + Number(d.amount), 0);
+  const platformShare = Number(settings.profit_split_platform ?? 30);
   const pendingWithdrawals = withdrawals.filter(w => w.status === "pending");
 
   if (loading) return <div className="flex min-h-screen items-center justify-center bg-background text-foreground">Loading...</div>;
@@ -249,7 +250,7 @@ const Admin = () => {
       <main className="container mx-auto px-4 pt-28 pb-12">
         <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}>
           <h1 className="mb-2 text-2xl md:text-3xl font-bold text-foreground">Admin Panel</h1>
-          <p className="mb-6 md:mb-8 text-sm md:text-base text-muted-foreground">Manage deposits, withdrawals, users, and platform settings</p>
+          <p className="mb-6 md:mb-8 text-sm md:text-base text-muted-foreground">Manage deposits, withdrawals, users, and government-backed investment programs</p>
 
           {/* Stats - responsive */}
           <div className="mb-6 md:mb-8 grid grid-cols-2 gap-3 md:gap-4 md:grid-cols-5">
@@ -258,7 +259,7 @@ const Admin = () => {
               { label: "Total Invested", value: `$${totalInvested.toLocaleString()}`, icon: DollarSign, color: "text-foreground" },
               { label: "Pending Deposits", value: deposits.filter(d => d.status === "pending").length.toString(), icon: BarChart3, color: "text-primary" },
               { label: "Pending Withdrawals", value: pendingWithdrawals.length.toString(), icon: ArrowDownToLine, color: "text-primary" },
-              { label: "Platform (30%)", value: `$${(totalInvested * 0.3).toFixed(0)}`, icon: DollarSign, color: "text-profit-green" },
+              { label: `Program Fees (${platformShare}%)`, value: `$${(totalInvested * platformShare / 100).toFixed(0)}`, icon: DollarSign, color: "text-profit-green" },
             ].map((s, i) => (
               <div key={i} className="rounded-xl border border-border bg-card p-3 md:p-4 shadow-card">
                 <s.icon className={`mb-1.5 md:mb-2 h-4 w-4 md:h-5 md:w-5 ${s.color}`} />
@@ -625,7 +626,7 @@ const Admin = () => {
               </div>
 
               <div className="rounded-xl border border-border bg-card p-4 md:p-6 shadow-card">
-                <h3 className="mb-4 text-base md:text-lg font-bold text-foreground">Profit Split</h3>
+                <h3 className="mb-4 text-base md:text-lg font-bold text-foreground">Returns Split</h3>
                 <div className="grid gap-4 grid-cols-2">
                   <div>
                     <label className="mb-1.5 block text-xs md:text-sm font-medium text-foreground">User Share (%)</label>
@@ -639,11 +640,14 @@ const Admin = () => {
               </div>
 
               <div className="rounded-xl border border-border bg-card p-4 md:p-6 shadow-card">
-                <h3 className="mb-4 text-base md:text-lg font-bold text-foreground">Investment Plans</h3>
+                <h3 className="mb-2 text-base md:text-lg font-bold text-foreground">Investment Programs</h3>
+                <p className="mb-4 text-xs text-muted-foreground">
+                  Programs: Treasury Instruments (Short duration) · Public Infrastructure (Long term) · Sovereign Allocations (Diversified). Government-linked Assets (Curated) is a bespoke option.
+                </p>
                 <div className="space-y-4 md:space-y-6">
                   {[1, 2, 3].map((n) => (
                     <div key={n} className="rounded-lg border border-border/50 bg-secondary/20 p-3 md:p-4">
-                      <p className="mb-2 md:mb-3 text-xs md:text-sm font-semibold text-primary">Plan {n}</p>
+                      <p className="mb-2 md:mb-3 text-xs md:text-sm font-semibold text-primary">Program {n}</p>
                       <div className="grid gap-3 grid-cols-2">
                         <div>
                           <label className="mb-1 block text-[10px] md:text-xs font-medium text-muted-foreground">Name</label>
@@ -651,15 +655,33 @@ const Admin = () => {
                         </div>
                         <div>
                           <label className="mb-1 block text-[10px] md:text-xs font-medium text-muted-foreground">Amount ($)</label>
-                          <Input type="number" value={settingsDraft[`plan_${n}_amount`] || ""} onChange={(e) => updateDraft(`plan_${n}_amount`, e.target.value)} />
+                          <Input type="number" min={1} step={1} value={settingsDraft[`plan_${n}_amount`] || ""} onChange={(e) => updateDraft(`plan_${n}_amount`, e.target.value)} />
+                          <p className="mt-1 text-[10px] text-muted-foreground/70">Canonical tiers: $5,000 / $10,000 / $30,000. Numeric values only.</p>
                         </div>
                       </div>
                       <div className="mt-2 md:mt-3">
-                        <label className="mb-1 block text-[10px] md:text-xs font-medium text-muted-foreground">Description</label>
-                        <Input value={settingsDraft[`plan_${n}_description`] || ""} onChange={(e) => updateDraft(`plan_${n}_description`, e.target.value)} />
+                        <label className="mb-1 block text-[10px] md:text-xs font-medium text-muted-foreground">Description (shown on the landing page)</label>
+                        <Input value={settingsDraft[`plan_${n}_description`] || ""} onChange={(e) => updateDraft(`plan_${n}_description`, e.target.value)} placeholder="Describe the government-backed program and its allocation" />
                       </div>
                     </div>
                   ))}
+                </div>
+              </div>
+
+              <div className="rounded-xl border border-border bg-card p-4 md:p-6 shadow-card">
+                <h3 className="mb-2 text-base md:text-lg font-bold text-foreground">Curated Program</h3>
+                <p className="mb-4 text-xs text-muted-foreground">
+                  Government-linked Assets (Curated) is a bespoke option, not a priced tier.
+                </p>
+                <div className="space-y-4">
+                  <div>
+                    <label className="mb-1 block text-[10px] md:text-xs font-medium text-muted-foreground">Name</label>
+                    <Input value={settingsDraft.curated_program_name || ""} onChange={(e) => updateDraft("curated_program_name", e.target.value)} />
+                  </div>
+                  <div>
+                    <label className="mb-1 block text-[10px] md:text-xs font-medium text-muted-foreground">Description</label>
+                    <Textarea rows={3} value={settingsDraft.curated_program_description || ""} onChange={(e) => updateDraft("curated_program_description", e.target.value)} />
+                  </div>
                 </div>
               </div>
 
@@ -681,6 +703,15 @@ const Admin = () => {
                     <Textarea rows={3} value={settingsDraft.disclaimer || ""} onChange={(e) => updateDraft("disclaimer", e.target.value)} />
                   </div>
                 </div>
+              </div>
+
+              <div className="rounded-xl border border-primary/20 bg-primary/5 p-4 md:p-5">
+                <h3 className="mb-1.5 flex items-center gap-2 text-sm md:text-base font-bold text-primary">
+                  <ShieldCheck className="h-4 w-4" /> Compliance Note
+                </h3>
+                <p className="text-xs md:text-sm leading-relaxed text-muted-foreground">
+                  Only describe a program as government-backed where the backing has been verified and the claim is permitted. Keep program descriptions and the disclaimer accurate and up to date.
+                </p>
               </div>
 
               <div className="flex justify-end">

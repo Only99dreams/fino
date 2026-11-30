@@ -1,6 +1,6 @@
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
-import { TrendingUp, Menu, X, LogOut, LogIn, LayoutDashboard, Wallet, ShieldCheck } from "lucide-react";
+import { Landmark, Menu, X, LogOut, LogIn, LayoutDashboard, Wallet, ShieldCheck } from "lucide-react";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { useAuth } from "@/contexts/AuthContext";
@@ -18,10 +18,10 @@ const Navbar = () => {
     { to: "/", label: "Home", icon: null },
     ...(isHome
       ? [
-          { to: "#plans", label: "Plans", icon: null },
+          { to: "#plans", label: "Programs", icon: null },
           { to: "#how-it-works", label: "How It Works", icon: null },
           { to: "#why-us", label: "Why Us", icon: null },
-          { to: "#testimonials", label: "Testimonials", icon: null },
+          { to: "#testimonials", label: "Investors", icon: null },
         ]
       : []),
     ...(user
@@ -62,7 +62,7 @@ const Navbar = () => {
         <div className="container mx-auto flex items-center justify-between px-4 py-2.5 md:py-4">
           <Link to="/" className="flex items-center gap-2">
             <div className="flex h-9 w-9 md:h-10 md:w-10 items-center justify-center rounded-xl bg-gradient-gold shadow-gold">
-              <TrendingUp className="h-4 w-4 md:h-5 md:w-5 text-primary-foreground" />
+              <Landmark className="h-4 w-4 md:h-5 md:w-5 text-primary-foreground" />
             </div>
             <span className="text-lg md:text-xl font-bold tracking-tight">
               <span className="text-gradient-gold">Finova</span>

@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { ArrowRight, Bot, Shield, TrendingUp, Users, LogIn } from "lucide-react";
+import { ArrowRight, Bot, Landmark, ShieldCheck, TrendingUp, Users, LogIn } from "lucide-react";
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { useAuth } from "@/contexts/AuthContext";
@@ -27,21 +27,21 @@ const HeroSection = () => {
             transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
           >
             <div className="mb-6 md:mb-8 inline-flex items-center gap-2 rounded-full border border-primary/20 bg-primary/5 px-4 md:px-5 py-2 text-xs md:text-sm font-medium text-primary backdrop-blur-sm">
-              <Bot className="h-3.5 w-3.5 md:h-4 md:w-4" />
-              <span className="tracking-wide">Powered by Claude & ChatGPT AI</span>
+              <Landmark className="h-3.5 w-3.5 md:h-4 md:w-4" />
+              <span className="tracking-wide">Government-Backed Investment Programs</span>
               <span className="ml-1 h-1.5 w-1.5 rounded-full bg-profit-green animate-pulse" />
             </div>
 
             <h1 className="mb-3 md:mb-6 font-display text-3xl sm:text-5xl md:text-7xl lg:text-8xl font-bold leading-[1.08] tracking-tight">
-              <span className="text-foreground">Institutional-Grade</span>
+              <span className="text-foreground">Government-Backed</span>
               <br />
-              <span className="text-gradient-gold-shimmer">AI Trading</span>
+              <span className="text-gradient-gold-shimmer">Investments</span>
             </h1>
 
             <p className="mx-auto mb-8 md:mb-10 max-w-2xl text-base md:text-lg lg:text-xl leading-relaxed text-muted-foreground px-2">
-              Our dual AI engine trades <span className="text-primary font-medium">Gold, Oil & Tech Stocks</span> around the clock, 
-              delivering <span className="text-profit-green font-medium">70–100% monthly returns</span> to 
-              a select group of sophisticated investors.
+              Invest in <span className="text-primary font-medium">public-sector and sovereign programs</span> with
+              {" "}<span className="text-profit-green font-medium">AI-assisted monitoring</span> and transparent reporting
+              at every step.
             </p>
 
             <div className="flex flex-col items-center gap-3 sm:flex-row sm:justify-center">
@@ -78,7 +78,7 @@ const HeroSection = () => {
             </div>
           </motion.div>
 
-          {/* Premium Stats */}
+          {/* Program highlights */}
           <motion.div
             initial={{ opacity: 0, y: 50 }}
             animate={{ opacity: 1, y: 0 }}
@@ -86,9 +86,9 @@ const HeroSection = () => {
             className="mt-10 md:mt-24 grid grid-cols-2 gap-2 md:gap-4 lg:grid-cols-4"
           >
             {[
-              { icon: TrendingUp, label: "Monthly Returns", value: "70–100%", color: "text-profit-green" },
-              { icon: Shield, label: "Your Profit Share", value: "70%", color: "text-primary" },
-              { icon: Bot, label: "AI Models", value: "Claude & GPT", color: "text-foreground" },
+              { icon: ShieldCheck, label: "Program Backing", value: "Government", color: "text-profit-green" },
+              { icon: TrendingUp, label: "Your Share", value: "70%", color: "text-primary" },
+              { icon: Bot, label: "Portfolio Monitoring", value: "24/7 AI", color: "text-foreground" },
               { icon: Users, label: "Active Investors", value: "2,400+", color: "text-primary" },
             ].map((stat, i) => (
               <motion.div
@@ -104,6 +104,10 @@ const HeroSection = () => {
               </motion.div>
             ))}
           </motion.div>
+
+          <p className="mt-4 text-[10px] md:text-xs text-muted-foreground/60">
+            Government backing applies to eligible programs only. Investing involves risk.
+          </p>
         </div>
       </div>
     </section>

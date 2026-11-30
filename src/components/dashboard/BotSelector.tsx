@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
-import { Bot, Zap, TrendingDown, Grid3X3, Play, ChevronDown, ChevronUp } from "lucide-react";
+import { Landmark, Building2, ShieldCheck, Play, ChevronDown, ChevronUp } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Input } from "@/components/ui/input";
@@ -17,10 +17,10 @@ interface BotSelectorProps {
   disabled?: boolean;
 }
 
-const BOT_OPTIONS: { type: BotType; icon: typeof Bot; color: string }[] = [
-  { type: "grid", icon: Grid3X3, color: "text-primary" },
-  { type: "dca", icon: TrendingDown, color: "text-profit-green" },
-  { type: "scalping", icon: Zap, color: "text-yellow-400" },
+const PROGRAM_OPTIONS: { type: BotType; icon: typeof Landmark; color: string }[] = [
+  { type: "grid", icon: Landmark, color: "text-primary" },
+  { type: "dca", icon: Building2, color: "text-profit-green" },
+  { type: "scalping", icon: ShieldCheck, color: "text-primary" },
 ];
 
 const BotSelector = ({ onStartBot, disabled }: BotSelectorProps) => {
@@ -44,19 +44,19 @@ const BotSelector = ({ onStartBot, disabled }: BotSelectorProps) => {
         className="w-full flex items-center justify-between p-3 md:p-4 hover:bg-secondary/20 transition-colors"
       >
         <div className="flex items-center gap-2">
-          <Bot className="h-4 w-4 text-primary" />
-          <span className="text-sm font-bold text-foreground">Launch Bot</span>
+          <Landmark className="h-4 w-4 text-primary" />
+          <span className="text-sm font-bold text-foreground">Add Allocation</span>
         </div>
         {expanded ? <ChevronUp className="h-4 w-4 text-muted-foreground" /> : <ChevronDown className="h-4 w-4 text-muted-foreground" />}
       </button>
 
       {expanded && (
         <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} className="px-3 md:px-4 pb-4 space-y-3">
-          {/* Bot Type */}
+          {/* Program */}
           <div>
-            <label className="mb-1.5 block text-[10px] uppercase tracking-wider text-muted-foreground font-medium">Strategy</label>
+            <label className="mb-1.5 block text-[10px] uppercase tracking-wider text-muted-foreground font-medium">Investment Program</label>
             <div className="grid grid-cols-3 gap-1.5">
-              {BOT_OPTIONS.map((b) => (
+              {PROGRAM_OPTIONS.map((b) => (
                 <button
                   key={b.type}
                   onClick={() => !disabled && setSelectedBot(b.type)}
@@ -70,28 +70,31 @@ const BotSelector = ({ onStartBot, disabled }: BotSelectorProps) => {
                   }`}
                 >
                   <b.icon className={`h-4 w-4 ${selectedBot === b.type ? b.color : ""}`} />
-                  {getBotLabel(b.type).replace("Bot", "").trim()}
+                  <span className="leading-tight text-center">{getBotLabel(b.type)}</span>
                 </button>
               ))}
             </div>
             <p className="mt-1.5 text-[10px] text-muted-foreground leading-tight">
               {BOT_DESCRIPTIONS[selectedBot]}
             </p>
+            <p className="mt-1 text-[10px] text-primary/70 leading-tight">
+              Need Government-linked Assets? A curated allocation is available on request.
+            </p>
           </div>
 
-          {/* Pair */}
+          {/* Reference market */}
           <div>
-            <label className="mb-1.5 block text-[10px] uppercase tracking-wider text-muted-foreground font-medium">Trading Pair</label>
+            <label className="mb-1.5 block text-[10px] uppercase tracking-wider text-muted-foreground font-medium">Reference Market</label>
             <Select value={selectedPair} onValueChange={setSelectedPair} disabled={disabled}>
               <SelectTrigger className={`h-9 bg-secondary/30 border-border/40 text-xs ${disabled ? "opacity-50 cursor-not-allowed" : ""}`}>
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
-                <div className="px-2 py-1 text-[10px] font-bold text-muted-foreground">CRYPTO</div>
+                <div className="px-2 py-1 text-[10px] font-bold text-muted-foreground">DIGITAL ASSETS</div>
                 {TRADING_PAIRS.filter((p) => p.category === "crypto").map((p) => (
                   <SelectItem key={p.symbol} value={p.symbol} className="text-xs">{p.symbol} – {p.label}</SelectItem>
                 ))}
-                <div className="px-2 py-1 text-[10px] font-bold text-muted-foreground mt-1">FOREX</div>
+                <div className="px-2 py-1 text-[10px] font-bold text-muted-foreground mt-1">CURRENCIES</div>
                 {TRADING_PAIRS.filter((p) => p.category === "forex").map((p) => (
                   <SelectItem key={p.symbol} value={p.symbol} className="text-xs">{p.symbol} – {p.label}</SelectItem>
                 ))}
@@ -118,7 +121,7 @@ const BotSelector = ({ onStartBot, disabled }: BotSelectorProps) => {
 
           {disabled && (
             <p className="text-[10px] text-loss-red text-center font-medium">
-              You need an approved deposit before launching a bot.
+              You need an approved deposit before adding an allocation.
             </p>
           )}
           <Button

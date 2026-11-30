@@ -1,36 +1,36 @@
 import { motion } from "framer-motion";
-import { Shield, Clock, Cpu, Globe, Lock, Headphones } from "lucide-react";
+import { Landmark, Shield, Bot, Globe, Lock, Headphones } from "lucide-react";
 
 const features = [
   {
-    icon: Cpu,
-    title: "Dual AI Engine",
-    desc: "Claude and ChatGPT work in tandem, cross-verifying signals for institutional-grade accuracy.",
-  },
-  {
-    icon: Clock,
-    title: "24/7 Execution",
-    desc: "Our AI never sleeps — capturing opportunities across every global trading session.",
+    icon: Landmark,
+    title: "Government-Backed Programs",
+    desc: "Access investment programs linked to sovereign and public-sector instruments.",
   },
   {
     icon: Shield,
-    title: "Risk Management",
-    desc: "Advanced stop-loss algorithms and multi-asset diversification to protect your capital.",
+    title: "Stability Focus",
+    desc: "A capital-preservation mindset with diversified exposure across eligible programs.",
+  },
+  {
+    icon: Bot,
+    title: "AI-Assisted Monitoring",
+    desc: "Intelligent tools help track allocations and surface changes in your portfolio.",
   },
   {
     icon: Globe,
-    title: "Global Markets",
-    desc: "Trade Gold (XAU/USD), Crude Oil (WTI), and blue-chip tech stocks simultaneously.",
+    title: "Diversified Exposure",
+    desc: "Choose from Treasury Instruments, Public Infrastructure, Sovereign Allocations, and curated Government-linked Assets.",
   },
   {
     icon: Lock,
-    title: "Secure Payments",
-    desc: "Deposit via USDT TRC20 with proof verification. Full transparency on your dashboard.",
+    title: "Transparent Reporting",
+    desc: "See deposits, allocations, and returns in a single, easy-to-follow dashboard.",
   },
   {
     icon: Headphones,
-    title: "Concierge Support",
-    desc: "Dedicated account managers for premium tiers. Custom investment plans available.",
+    title: "Dedicated Support",
+    desc: "Account managers for premium programs and tailored investment plans on request.",
   },
 ];
 
@@ -53,7 +53,7 @@ const WhyChooseUs = () => {
             Why Choose <span className="text-gradient-gold">FinovaAI</span>
           </h2>
           <p className="text-sm md:text-lg text-muted-foreground px-2">
-            Built for sophisticated investors who demand AI-driven performance
+            Public-sector stability, with intelligent portfolio oversight
           </p>
         </motion.div>
 

@@ -1,4 +1,5 @@
-// Trade simulation engine for bot trading
+// Simulation engine for AI-assisted portfolio allocations
+// Internal bot types are retained for compatibility with existing state.
 export type BotType = "grid" | "dca" | "scalping";
 
 export interface TradingPair {
@@ -53,17 +54,17 @@ export interface SimulatedTrade {
 }
 
 const BOT_LABELS: Record<BotType, string> = {
-  grid: "AI Grid Bot",
-  dca: "DCA Bot",
-  scalping: "Scalping Bot",
+  grid: "Treasury Instruments",
+  dca: "Public Infrastructure",
+  scalping: "Sovereign Allocations",
 };
 
 export const getBotLabel = (type: BotType) => BOT_LABELS[type];
 
 export const BOT_DESCRIPTIONS: Record<BotType, string> = {
-  grid: "Automatically buys low and sells high within a price range. Best for sideways markets.",
-  dca: "Dollar-cost averages into positions at timed intervals. Reduces entry risk over time.",
-  scalping: "Executes rapid trades capturing small price movements. High frequency, small gains.",
+  grid: "Short duration allocation model focused on treasury instruments.",
+  dca: "Long term phased allocation across public infrastructure programs.",
+  scalping: "Diversified exposure to sovereign opportunities across reference markets.",
 };
 
 let tradeIdCounter = 0;

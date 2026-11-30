@@ -1,26 +1,26 @@
 import { motion } from "framer-motion";
-import { Bot, Upload, Play, DollarSign } from "lucide-react";
+import { Landmark, Upload, ShieldCheck, ChartNoAxesCombined } from "lucide-react";
 
 const steps = [
   {
-    icon: Bot,
-    title: "Pick Your Bot",
-    desc: "Choose a Grid, DCA, or Scalping bot — each uses a different AI strategy to trade for you.",
+    icon: Landmark,
+    title: "Choose a Program",
+    desc: "Choose Treasury Instruments, Public Infrastructure, Sovereign Allocations, or a curated Government-linked Assets mandate.",
   },
   {
     icon: Upload,
-    title: "Fund Your Bot",
-    desc: "Send USDT (TRC20) to activate your bot. Upload proof and we'll verify within minutes.",
+    title: "Fund Your Account",
+    desc: "Send USDT (TRC20) and upload proof of payment. Our team verifies every deposit.",
   },
   {
-    icon: Play,
-    title: "Bot Starts Trading",
-    desc: "Your AI bot runs 24/7, executing trades across Crypto, Forex & Commodities automatically.",
+    icon: ShieldCheck,
+    title: "Allocation Goes Live",
+    desc: "Your capital is allocated across vetted public-sector instruments, monitored with AI assistance.",
   },
   {
-    icon: DollarSign,
-    title: "Collect Profits",
-    desc: "Watch your bot grow your portfolio with 70–100% monthly returns. You keep 70% of all profits.",
+    icon: ChartNoAxesCombined,
+    title: "Track & Withdraw",
+    desc: "Follow performance in real time and request withdrawal of your share of the returns.",
   },
 ];
 
@@ -44,7 +44,7 @@ const HowItWorks = () => {
             How It <span className="text-gradient-gold">Works</span>
           </h2>
           <p className="text-muted-foreground text-sm md:text-lg">
-            Start earning in four simple steps
+            Start investing in government-backed programs in four simple steps
           </p>
         </motion.div>
 
