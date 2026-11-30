@@ -18,7 +18,7 @@ INSERT INTO public.platform_settings (key, value, updated_at)
 VALUES
   ('platform_name', 'FinovaAI', now()),
   ('support_email', 'support@finovaai.com', now()),
-  ('disclaimer', 'Government backing applies to eligible programs only and does not guarantee returns. Past performance does not guarantee future results.'),
+  ('disclaimer', 'Government backing applies to eligible programs only and does not guarantee returns. Past performance does not guarantee future results.', now()),
   ('plan_1_name', 'Treasury Instruments', now()),
   ('plan_1_amount', '5000', now()),
   ('plan_1_description', 'Short duration exposure to government-backed treasury instruments with transparent reporting.', now()),
