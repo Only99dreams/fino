@@ -107,7 +107,7 @@ const Footer = () => (
 
       <div className="mt-12 flex flex-col gap-4 border-t border-primary/15 pt-6 md:mt-14 md:flex-row md:items-center md:justify-between md:pt-8">
         <p className="text-[10px] text-muted-foreground/70 md:text-xs">
-          © 2022 Horizon Legacy Trust and Finova AI. All rights reserved.
+          © 1970 Horizon Legacy Trust and Finova AI. All rights reserved.
         </p>
         <p className="max-w-2xl text-[10px] leading-relaxed text-muted-foreground/70 md:text-right md:text-xs">
           <span className="font-semibold text-foreground/60">Disclaimer:</span> Government backing applies to eligible programs only and does not guarantee returns. Past performance does not guarantee future results.
