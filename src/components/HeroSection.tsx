@@ -159,7 +159,7 @@ const HeroSection = () => {
         </div>
 
         <p className="mt-8 text-[10px] text-muted-foreground/60 md:text-xs">
-          Government backing applies to eligible programs only. Investing involves risk.
+          Government backing applies to eligible programs only.
         </p>
       </div>
     </section>

@@ -100,7 +100,7 @@ const Footer = () => (
           © 2022 FinovaAI. All rights reserved.
         </p>
         <p className="max-w-2xl text-[10px] leading-relaxed text-muted-foreground/70 md:text-right md:text-xs">
-          <span className="font-semibold text-foreground/60">Disclaimer:</span> Government backing applies to eligible programs only and does not guarantee returns. Investing involves risk. Past performance does not guarantee future results.
+          <span className="font-semibold text-foreground/60">Disclaimer:</span> Government backing applies to eligible programs only and does not guarantee returns. Past performance does not guarantee future results.
         </p>
       </div>
     </div>
