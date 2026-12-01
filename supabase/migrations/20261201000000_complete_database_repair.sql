@@ -408,6 +408,8 @@ GRANT USAGE ON SCHEMA public TO anon, authenticated;
 
 -- Read-only for signed-out visitors (public marketing pages + settings hook)
 GRANT SELECT ON public.platform_settings TO anon, authenticated;
+-- Admins edit settings from the admin panel (RLS still restricts writes to admins)
+GRANT INSERT, UPDATE, DELETE ON public.platform_settings TO authenticated;
 
 -- Signed-in users
 GRANT SELECT, INSERT, UPDATE, DELETE ON public.user_roles TO authenticated;
