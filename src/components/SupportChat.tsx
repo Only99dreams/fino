@@ -26,7 +26,8 @@ const SupportChat = () => {
 
     const s1 = document.createElement("script");
     s1.async = true;
-    s1.src = "https://embed.tawk.to/69a07abd4e6f551c35b71798/1jiddutaf";
+    // Tawk.to property 6af42f65e84c933e6cc1294a / widget 1k74ti9cl
+    s1.src = "https://embed.tawk.to/6af42f65e84c933e6cc1294a/1k74ti9cl";
     s1.charset = "UTF-8";
     s1.setAttribute("crossorigin", "*");
     document.head.appendChild(s1);
