@@ -7,7 +7,7 @@ const testimonials = [
     location: "New York, USA",
     plan: "Treasury Instruments · $5,000",
     quote: "The short duration treasury program gave me confidence. Distributions are predictable and the dashboard shows exactly where my capital is allocated.",
-    growth: "+$1,240",
+    growth: "+$1,860",
     stars: 5,
   },
   {
@@ -15,7 +15,7 @@ const testimonials = [
     location: "Edinburgh, UK",
     plan: "Public Infrastructure · $10,000",
     quote: "The long term infrastructure allocation is easy to follow. Reporting is clear and withdrawals have been straightforward.",
-    growth: "+$2,460",
+    growth: "+$3,690",
     stars: 5,
   },
   {
@@ -23,7 +23,7 @@ const testimonials = [
     location: "London, UK",
     plan: "Public Infrastructure · $10,000",
     quote: "I scaled into the $10,000 infrastructure tier after starting smaller. The quarterly project milestones and reporting make the longer horizon easy to hold.",
-    growth: "+$2,310",
+    growth: "+$3,460",
     stars: 5,
   },
   {
@@ -31,7 +31,7 @@ const testimonials = [
     location: "Singapore",
     plan: "Sovereign Allocations · $30,000",
     quote: "The diversified sovereign allocation gave me broader exposure than I expected, with a transparent structure I can actually understand.",
-    growth: "+$6,320",
+    growth: "+$9,480",
     stars: 5,
   },
   {
@@ -39,7 +39,7 @@ const testimonials = [
     location: "Toronto, Canada",
     plan: "Sovereign Allocations · $30,000",
     quote: "At the $30,000 sovereign tier I wanted a single consolidated view across allocations. The dashboard and statement reporting deliver exactly that.",
-    growth: "+$6,080",
+    growth: "+$9,120",
     stars: 5,
   },
   {
@@ -47,7 +47,7 @@ const testimonials = [
     location: "Madrid, Spain",
     plan: "Government-linked Assets · Curated",
     quote: "We asked for a curated government-linked mandate. The team structured it around our requirements and the monitoring has been excellent.",
-    growth: "+$4,180",
+    growth: "+$6,270",
     stars: 5,
   },
 ];
