@@ -19,11 +19,27 @@ const testimonials = [
     stars: 5,
   },
   {
+    name: "Amara N.",
+    location: "London, UK",
+    plan: "Public Infrastructure · $10,000",
+    quote: "I scaled into the $10,000 infrastructure tier after starting smaller. The quarterly project milestones and reporting make the longer horizon easy to hold.",
+    growth: "+$2,310",
+    stars: 5,
+  },
+  {
     name: "Chen W.",
     location: "Singapore",
     plan: "Sovereign Allocations · $30,000",
     quote: "The diversified sovereign allocation gave me broader exposure than I expected, with a transparent structure I can actually understand.",
     growth: "+$6,320",
+    stars: 5,
+  },
+  {
+    name: "Daniel R.",
+    location: "Toronto, Canada",
+    plan: "Sovereign Allocations · $30,000",
+    quote: "At the $30,000 sovereign tier I wanted a single consolidated view across allocations. The dashboard and statement reporting deliver exactly that.",
+    growth: "+$6,080",
     stars: 5,
   },
   {
