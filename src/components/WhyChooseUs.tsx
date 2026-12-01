@@ -55,6 +55,9 @@ const WhyChooseUs = () => {
           <p className="mt-4 text-sm text-muted-foreground md:text-base">
             Public-sector stability, with intelligent portfolio oversight
           </p>
+          <p className="mt-2 text-[11px] text-muted-foreground/70">
+            Programs operated by Horizon Legacy Trust in partnership with Finova AI.
+          </p>
         </motion.div>
 
         <div className="mx-auto grid max-w-5xl grid-cols-1 gap-4 sm:grid-cols-2 md:gap-6 lg:grid-cols-3">

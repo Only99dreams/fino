@@ -152,7 +152,7 @@ const HeroSection = () => {
                 Oversight
               </p>
               <p className="mt-2 text-xs leading-relaxed text-muted-foreground">
-                Every allocation is reviewed, recorded, and reported through one secure portfolio dashboard.
+                Programs are operated by Horizon Legacy Trust and Finova AI. Every allocation is reviewed, recorded, and reported through one secure portfolio dashboard.
               </p>
             </div>
           </motion.div>

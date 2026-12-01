@@ -16,7 +16,7 @@ const FooterCompact = () => (
         </span>
       </Link>
       <p className="text-center text-xs leading-relaxed text-muted-foreground/70 md:text-left">
-        © 2022 FinovaAI. Government-backed investment programs.
+        © 2022 Horizon Legacy Trust and Finova AI. Government-backed investment programs.
       </p>
     </div>
   </footer>

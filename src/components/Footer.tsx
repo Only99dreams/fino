@@ -22,7 +22,7 @@ const Footer = () => (
             </span>
           </Link>
           <p className="mb-5 max-w-sm text-xs leading-relaxed text-muted-foreground md:text-sm">
-            Government-backed investment programs with AI-assisted portfolio monitoring, transparent reporting, and disciplined oversight.
+            Government-backed investment programs operated by Horizon Legacy Trust and Finova AI, with AI-assisted portfolio monitoring, transparent reporting, and disciplined oversight.
           </p>
           <div className="inline-flex items-center gap-2 border border-primary/15 bg-primary/5 px-3 py-2 text-xs text-primary">
             <Shield className="h-3.5 w-3.5" strokeWidth={1.6} />
@@ -97,7 +97,7 @@ const Footer = () => (
 
       <div className="mt-12 flex flex-col gap-4 border-t border-primary/15 pt-6 md:mt-14 md:flex-row md:items-center md:justify-between md:pt-8">
         <p className="text-[10px] text-muted-foreground/70 md:text-xs">
-          © 2022 FinovaAI. All rights reserved.
+          © 2022 Horizon Legacy Trust and Finova AI. All rights reserved.
         </p>
         <p className="max-w-2xl text-[10px] leading-relaxed text-muted-foreground/70 md:text-right md:text-xs">
           <span className="font-semibold text-foreground/60">Disclaimer:</span> Government backing applies to eligible programs only and does not guarantee returns. Past performance does not guarantee future results.
