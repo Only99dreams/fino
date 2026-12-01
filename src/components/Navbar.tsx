@@ -19,6 +19,7 @@ const Navbar = () => {
     { to: "/", label: "Home", icon: null },
     ...(isHome
       ? [
+          { to: "#operator", label: "Operator", icon: null },
           { to: "#plans", label: "Programs", icon: null },
           { to: "#how-it-works", label: "How It Works", icon: null },
           { to: "#why-us", label: "Why Us", icon: null },
@@ -64,8 +65,8 @@ const Navbar = () => {
           <Link to="/" className="flex items-center gap-2.5">
             <GovSeal size="sm" />
             <span className="flex flex-col leading-none">
-              <span className="hidden font-mono text-[8px] uppercase tracking-[0.26em] text-primary/70 sm:block">
-                Investment Portal
+              <span className="hidden font-mono text-[8px] uppercase tracking-[0.16em] text-primary/70 sm:block">
+                A Horizon Legacy Trust Program
               </span>
               <span className="font-display text-lg md:text-xl font-semibold tracking-tight">
                 Finova<span className="text-primary">AI</span>

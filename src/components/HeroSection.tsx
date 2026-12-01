@@ -47,9 +47,13 @@ const HeroSection = () => {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
           >
-            <div className="mb-6 flex items-center gap-3">
-              <span className="h-px w-10 bg-primary/60" />
-              <span className="section-label">Investment Program Overview</span>
+            <div className="mb-6">
+              <span className="inline-flex items-center gap-2 border border-primary/35 bg-primary/10 px-3 py-1.5">
+                <Landmark className="h-3.5 w-3.5 text-primary" strokeWidth={1.6} />
+                <span className="font-mono text-[9px] uppercase tracking-[0.2em] text-primary">
+                  Operated by Horizon Legacy Trust
+                </span>
+              </span>
             </div>
 
             <h1 className="max-w-3xl font-display text-4xl leading-[1.08] text-foreground sm:text-5xl md:text-6xl lg:text-7xl">

@@ -95,6 +95,16 @@ const Footer = () => (
         </div>
       </div>
 
+      <div className="mt-10 flex flex-col items-center justify-between gap-4 border border-primary/20 bg-primary/5 px-5 py-5 md:mt-12 md:flex-row md:px-7">
+        <div>
+          <p className="section-label">Program Operator</p>
+          <p className="mt-1 font-display text-xl text-foreground md:text-2xl">Horizon Legacy Trust</p>
+        </div>
+        <p className="max-w-md text-center text-xs leading-relaxed text-muted-foreground md:text-right">
+          Trustee and operator of the investment programs, delivered in partnership with Finova AI.
+        </p>
+      </div>
+
       <div className="mt-12 flex flex-col gap-4 border-t border-primary/15 pt-6 md:mt-14 md:flex-row md:items-center md:justify-between md:pt-8">
         <p className="text-[10px] text-muted-foreground/70 md:text-xs">
           © 2022 Horizon Legacy Trust and Finova AI. All rights reserved.
