@@ -55,11 +55,11 @@ const Navbar = () => {
   };
 
   return (
-    <>
+    <div className="fixed top-0 left-0 right-0 z-50">
       <motion.nav
         initial={{ y: -20, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
-        className="fixed top-0 left-0 right-0 z-50 border-b border-primary/20 bg-background/95 backdrop-blur-xl"
+        className="border-b border-primary/20 bg-background/95 backdrop-blur-xl"
       >
         <div className="container mx-auto flex items-center justify-between px-4 py-2.5 md:py-4">
           <Link to="/" className="flex items-center gap-2.5">
@@ -198,7 +198,7 @@ const Navbar = () => {
         </AnimatePresence>
       </motion.nav>
       <MarketTicker />
-    </>
+    </div>
   );
 };
 

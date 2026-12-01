@@ -17,7 +17,7 @@ const MarketTicker = () => {
   const loop = [...items, ...items];
 
   return (
-    <div className="fixed top-[57px] md:top-[65px] left-0 right-0 z-40 overflow-hidden border-b border-primary/15 bg-background/90 backdrop-blur-md">
+    <div className="relative w-full overflow-hidden border-b border-primary/15 bg-background/90 backdrop-blur-md">
       <div className="flex animate-ticker whitespace-nowrap py-1.5 md:py-2">
         {loop.map((item, i) => (
           <div key={i} className="mx-3 inline-flex items-center gap-2 md:mx-6">
